@@ -298,6 +298,8 @@ a:hover{text-decoration:underline}
 .series-sub{margin-bottom:8px}
 .more-head{font-family:var(--serif);font-size:21px;font-weight:600;margin:30px 0 16px}
 .tag-link:hover{text-decoration:none;border-color:var(--accent-2)}
+[hidden]{display:none!important}
+.proj-tabs{margin-bottom:16px}
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -493,7 +495,11 @@ footer{
   <section id="projects" class="section reveal">
     <h2><span class="sec-no">04</span> <span data-i18n="sec_projects">Open-source projects</span></h2>
 
-    <div class="series-badge" data-i18n="series_badge">The HydroMoE Series</div>
+    <div class="fig-filters proj-tabs" role="group" aria-label="Project groups">
+      <button type="button" class="fig-filter active" data-ptab="series" data-i18n="series_badge">The HydroMoE Series</button>
+      <button type="button" class="fig-filter" data-ptab="more" data-i18n="more_head">More projects</button>
+    </div>
+    <div id="panel-series">
     <article class="card project-hero">
       <h3><a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener">HydroMoE ↗</a></h3>
       <p data-i18n="p1_p">A Mixture-of-Experts deep learning model for basin runoff forecasting, pairing
@@ -519,7 +525,8 @@ footer{
       </article>
     </div>
 
-    <h3 class="more-head" data-i18n="more_head">More projects</h3>
+    </div>
+    <div id="panel-more" hidden>
     <div class="cards">
       <article class="card project">
         <h3><a href="https://github.com/RaySpaniare/PreFilm-LSTM" target="_blank" rel="noopener">PreFiLM-LSTM ↗</a></h3>
@@ -539,6 +546,7 @@ footer{
         inputs and differentiable ODEs for targeted water-regulation diagnosis.</p>
         <span class="tag" data-i18n="tag_eco">Ecohydrology</span>
       </article>
+    </div>
     </div>
   </section>
 
@@ -833,6 +841,15 @@ document.querySelectorAll('.fig-filter').forEach((btn) => {
       card.classList.toggle('filtered-out', f !== 'all' && card.dataset.year !== f);
     });
     if (figScroller) figScroller.scrollTo({ left: 0, behavior: 'smooth' });
+  });
+});
+
+// ---------- projects: tab switch ----------
+document.querySelectorAll('[data-ptab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-ptab]').forEach((b) => b.classList.toggle('active', b === btn));
+    document.getElementById('panel-series').hidden = btn.dataset.ptab !== 'series';
+    document.getElementById('panel-more').hidden = btn.dataset.ptab !== 'more';
   });
 });
 </script>
