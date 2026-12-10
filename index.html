@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wenrui Yuan · 袁文锐 — Hydrology &amp; Physics-Informed AI</title>
+<meta name="description" content="Wenrui Yuan (袁文锐) — M.Sc. researcher at the Institute of Geographic Sciences and Natural Resources Research, CAS. Large-sample hydrology, physics-informed deep learning, ecohydrology and drought propagation.">
+<link rel="icon" href="https://github.com/RaySpaniare.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">Wenrui Yuan <span class="brand-cn">袁文锐</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Projects</a>
+    <a href="#outputs">Patents &amp; Software</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="avatar" src="https://github.com/RaySpaniare.png?size=240" alt="Wenrui Yuan">
+      <p class="eyebrow">Institute of Geographic Sciences and Natural Resources Research · Chinese Academy of Sciences</p>
+      <h1>Wenrui Yuan <span class="cn">袁文锐</span></h1>
+      <p class="tagline">When to trust physics, and when to trust AI?</p>
+      <p class="hero-sub">I build hydrological models that let process-based equations and neural networks
+      share the work — each doing what it does best — and test them across hundreds to thousands of
+      catchments, not a handful. My goal is models that are not only accurate, but physically
+      interpretable and honest about where they fail.</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#publications">Selected publications</a>
+        <a class="btn btn-ghost" href="https://github.com/RaySpaniare" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-ghost" href="mailto:yuanwenrui24@mails.ucas.ac.cn">Email ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>550</strong><span>catchments in the HydroMoE benchmark (CAMELS-US)</span></div>
+        <div class="stat"><strong>3</strong><span>first-author journal articles (CEE · JH · Geospatial)</span></div>
+        <div class="stat"><strong>2 + 6</strong><span>invention patents · software copyrights</span></div>
+        <div class="stat"><strong>9</strong><span>open-source repositories on GitHub</span></div>
+      </div>
+    </div>
+    <svg class="hydro" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="hydro-fill" d="M0,84 C120,80 200,44 330,50 C430,53 470,86 590,84 C700,82 760,30 900,26 C1030,22 1090,58 1210,62 C1310,65 1380,50 1440,54 L1440,120 L0,120 Z"/>
+      <path class="hydro-line" d="M0,84 C120,80 200,44 330,50 C430,53 470,86 590,84 C700,82 760,30 900,26 C1030,22 1090,58 1210,62 C1310,65 1380,50 1440,54"/>
+    </svg>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section reveal">
+    <h2><span class="sec-no">01</span> About</h2>
+    <div class="two-col">
+      <p>I am a third-year M.Sc. researcher (2024 cohort) at the
+      <strong>Institute of Geographic Sciences and Natural Resources Research (IGSNRR),
+      Chinese Academy of Sciences</strong>, Beijing, and I plan to continue to a PhD at the same institute.
+      My work sits at the intersection of hydrology and machine learning: large-sample hydrology,
+      physics–AI hybrid modelling, ecohydrology, and drought propagation, supported by remote
+      sensing and geospatial analysis.</p>
+      <p>I work end-to-end — formulating the scientific question, designing the study, developing
+      the model, processing the data, and writing the paper. I care most about mechanism and
+      evidence: a performance gain is only interesting when we can say <em>why</em> it happens,
+      for which catchments, and where it breaks down.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section id="research" class="section reveal">
+    <h2><span class="sec-no">02</span> Research interests</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Large-sample hydrology</h3>
+        <p>Learning hydrological behaviour from thousands of catchments at once — and mapping
+        where models generalise, where they fail, and why environmental coverage decides both.</p>
+      </article>
+      <article class="card">
+        <h3>Physics–AI hybrid modelling</h3>
+        <p>Pairing process-based equations with neural experts, process by process, so a model can
+        lean on physics where physics is right and on data where it is not — with the balance
+        itself becoming interpretable evidence.</p>
+      </article>
+      <article class="card">
+        <h3>Ecohydrology &amp; drought propagation</h3>
+        <p>How meteorological drought becomes soil and ecological drought, what initial soil
+        moisture and land use do to that transmission, and what it means for water-supply priority.</p>
+      </article>
+      <article class="card">
+        <h3>Remote sensing &amp; geospatial analysis</h3>
+        <p>Turning satellite and gridded products into hydrological evidence — surface water,
+        soil salinity, freeze–thaw state — at regional to global scales.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section id="publications" class="section reveal">
+    <h2><span class="sec-no">03</span> Selected publications</h2>
+
+    <article class="pub featured">
+      <div class="pub-badge">Featured · Communications Earth &amp; Environment</div>
+      <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
+      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
+      <p class="pub-venue"><em>Communications Earth &amp; Environment</em> 7 (2026) ·
+      <a href="https://doi.org/10.1038/s43247-026-03799-z" target="_blank" rel="noopener">doi:10.1038/s43247-026-03799-z</a></p>
+      <p class="pub-abs">HydroMoE pairs a process-based and a neural expert for each hydrological
+      subprocess, with meteorology-responsive gates allocating weight between them. Across 550
+      CAMELS-US basins it reached a median NSE of 0.663 and KGE of 0.638 in the independent test
+      period — and the learned gates are physically interpretable: runoff experts activate during
+      storms, seasonal cycles track snowmelt and evapotranspiration, and spatial transitions follow
+      Köppen–Geiger climate zones.</p>
+      <p class="pub-links">
+        <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener">Code ↗</a>
+        <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener">Behind the paper ↗</a>
+      </p>
+    </article>
+
+    <article class="pub">
+      <h3>模拟降雨条件下不同管理方式的雷竹林地产流产沙动态变化和对 SCS 模型的修正</h3>
+      <p class="pub-authors"><strong>袁文锐</strong>，庄力，张东辉，等</p>
+      <p class="pub-venue"><em>东北林业大学学报 (Journal of Northeast Forestry University)</em> 48(8): 42–49 (2020)</p>
+      <p class="pub-abs">Runoff and sediment yield of a <em>Phyllostachys violascens</em> forest under
+      simulated rainfall and different management practices, and a regional correction of the SCS
+      rainfall–runoff model.</p>
+    </article>
+
+    <p class="pub-note">Further first-author articles have appeared in the <em>Journal of Hydrology</em>
+    and geospatial journals. A full list is available on request and will be linked here as records are updated.</p>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="section reveal">
+    <h2><span class="sec-no">04</span> Open-source projects</h2>
+    <div class="cards">
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener">HydroMoE ↗</a></h3>
+        <p>A Mixture-of-Experts deep learning model for basin runoff forecasting, pairing
+        process-based and neural experts with dynamic gating.</p>
+        <span class="tag">Python</span>
+      </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/Hydromoe-PBM" target="_blank" rel="noopener">Hydromoe-PBM ↗</a></h3>
+        <p>A standalone six-store process-based hydrological model with fixed-budget calibration —
+        the physical backbone used alongside the neural experts.</p>
+        <span class="tag">Python</span>
+      </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/PreFilm-LSTM" target="_blank" rel="noopener">PreFiLM-LSTM ↗</a></h3>
+        <p>A static-conditioned (FiLM) deep learning framework for streamflow prediction —
+        studying how training information and temporal structure shape generalisation.</p>
+        <span class="tag">Python</span>
+      </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener">HPA-UDE ↗</a></h3>
+        <p>A physics-aware deep learning framework based on universal differential equations for
+        hydrological processes.</p>
+        <span class="tag">Python</span>
+      </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/Ecohydro-regulation-diagnosis" target="_blank" rel="noopener">Ecohydro-regulation-diagnosis ↗</a></h3>
+        <p>Prior-guided dynamic ecohydrological modelling with causal-gated Mamba, human water-use
+        inputs and differentiable ODEs for targeted water-regulation diagnosis.</p>
+        <span class="tag">Python</span>
+      </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/PBM-Station-wise-CMA-ES-Calibration-Documentation" target="_blank" rel="noopener">PBM · CMA-ES Calibration ↗</a></h3>
+        <p>Documentation for station-wise CMA-ES calibration of a process-based model.</p>
+        <span class="tag">Python</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PATENTS & SOFTWARE ============ -->
+  <section id="outputs" class="section reveal">
+    <h2><span class="sec-no">05</span> Patents &amp; software</h2>
+    <div class="two-col">
+      <p><strong>2 invention patents</strong> and <strong>6 software copyrights</strong> in
+      hydrological hybrid modelling and related tools, including the HydroMoE series and
+      ecohydrological modelling software. Details are available on request.</p>
+      <p>My working principles: verify the phenomenon with a pilot experiment before scaling up;
+      reuse results and caches instead of retraining by default; and keep data versions,
+      code and figures reproducible — code and data are managed openly on GitHub and Zenodo
+      wherever the work allows.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section reveal">
+    <h2><span class="sec-no">06</span> Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <span class="contact-label">Affiliation</span>
+        <p>Institute of Geographic Sciences and Natural Resources Research,<br>
+        Chinese Academy of Sciences<br>
+        11A Datun Road, Chaoyang District, Beijing 100101, China</p>
+      </div>
+      <div>
+        <span class="contact-label">Email</span>
+        <p><a href="mailto:yuanwenrui24@mails.ucas.ac.cn">yuanwenrui24@mails.ucas.ac.cn</a></p>
+        <span class="contact-label">GitHub</span>
+        <p><a href="https://github.com/RaySpaniare" target="_blank" rel="noopener">github.com/RaySpaniare</a></p>
+      </div>
+    </div>
+    <p class="collab">I am glad to talk about hybrid hydrological modelling, large-sample
+    benchmarks, and where physics–AI models fail. The fastest way to reach me is email.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Wenrui Yuan · Built with plain HTML/CSS · Hosted on GitHub Pages</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
