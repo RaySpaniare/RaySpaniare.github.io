@@ -277,6 +277,27 @@ a:hover{text-decoration:underline}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .j-q2{font-style:italic;font-weight:600;color:#b9c8e8}
+.series-badge{
+  display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#06263b;background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  border-radius:999px;padding:4px 16px;margin-bottom:14px;
+}
+.project-hero{
+  background:linear-gradient(160deg,rgba(76,195,255,.10),rgba(56,224,200,.05) 55%,var(--surface));
+  border-color:rgba(76,195,255,.4);margin-bottom:16px;
+}
+.project-hero h3{font-size:21px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.chip{
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:4px 14px;
+}
+.chip-link{color:var(--accent);border-color:rgba(76,195,255,.45)}
+.chip-link:hover{text-decoration:none;border-color:var(--accent)}
+.project-hero .tag{margin-top:0}
+.series-sub{margin-bottom:8px}
+.more-head{font-family:var(--serif);font-size:21px;font-weight:600;margin:30px 0 16px}
+.tag-link:hover{text-decoration:none;border-color:var(--accent-2)}
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -471,41 +492,52 @@ footer{
   <!-- ============ PROJECTS ============ -->
   <section id="projects" class="section reveal">
     <h2><span class="sec-no">04</span> <span data-i18n="sec_projects">Open-source projects</span></h2>
-    <div class="cards">
-      <article class="card project">
-        <h3><a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener">HydroMoE ↗</a></h3>
-        <p data-i18n="p1_p">A Mixture-of-Experts deep learning model for basin runoff forecasting, pairing
-        process-based and neural experts with dynamic gating.</p>
+
+    <div class="series-badge" data-i18n="series_badge">The HydroMoE Series</div>
+    <article class="card project-hero">
+      <h3><a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener">HydroMoE ↗</a></h3>
+      <p data-i18n="p1_p">A Mixture-of-Experts deep learning model for basin runoff forecasting, pairing
+      process-based and neural experts with dynamic gating.</p>
+      <div class="hero-chips">
+        <a class="chip chip-link" href="https://doi.org/10.1038/s43247-026-03799-z" target="_blank" rel="noopener" data-i18n="hero_paper">CEE paper ↗</a>
+        <span class="chip" data-i18n="hero_chip1">550 CAMELS-US basins</span>
+        <span class="chip" data-i18n="hero_chip2">Median NSE 0.663</span>
         <span class="tag">Python</span>
-      </article>
+      </div>
+    </article>
+    <div class="cards series-sub">
       <article class="card project">
         <h3><a href="https://github.com/RaySpaniare/Hydromoe-PBM" target="_blank" rel="noopener">Hydromoe-PBM ↗</a></h3>
         <p data-i18n="p2_p">A standalone six-store process-based hydrological model with fixed-budget calibration —
         the physical backbone used alongside the neural experts.</p>
-        <span class="tag">Python</span>
+        <span class="tag" data-i18n="tag_backbone">Physical backbone</span>
       </article>
+      <article class="card project">
+        <h3><a href="https://github.com/RaySpaniare/PBM-Station-wise-CMA-ES-Calibration-Documentation" target="_blank" rel="noopener">PBM · CMA-ES Calibration ↗</a></h3>
+        <p data-i18n="p6_p">Documentation for station-wise CMA-ES calibration of a process-based model.</p>
+        <span class="tag" data-i18n="tag_calib">Calibration</span>
+      </article>
+    </div>
+
+    <h3 class="more-head" data-i18n="more_head">More projects</h3>
+    <div class="cards">
       <article class="card project">
         <h3><a href="https://github.com/RaySpaniare/PreFilm-LSTM" target="_blank" rel="noopener">PreFiLM-LSTM ↗</a></h3>
         <p data-i18n="p3_p">A static-conditioned (FiLM) deep learning framework for streamflow prediction —
         studying how training information and temporal structure shape generalisation.</p>
-        <span class="tag">Python</span>
+        <span class="tag" data-i18n="tag_prefilm">Streamflow prediction</span>
       </article>
       <article class="card project">
         <h3><a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener">HPA-UDE ↗</a></h3>
         <p data-i18n="p4_p">A physics-aware deep learning framework based on universal differential equations for
         hydrological processes.</p>
-        <span class="tag">Python</span>
+        <a class="tag tag-link" href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener" data-i18n="tag_jh">Journal of Hydrology paper ↗</a>
       </article>
       <article class="card project">
         <h3><a href="https://github.com/RaySpaniare/Ecohydro-regulation-diagnosis" target="_blank" rel="noopener">Ecohydro-regulation-diagnosis ↗</a></h3>
         <p data-i18n="p5_p">Prior-guided dynamic ecohydrological modelling with causal-gated Mamba, human water-use
         inputs and differentiable ODEs for targeted water-regulation diagnosis.</p>
-        <span class="tag">Python</span>
-      </article>
-      <article class="card project">
-        <h3><a href="https://github.com/RaySpaniare/PBM-Station-wise-CMA-ES-Calibration-Documentation" target="_blank" rel="noopener">PBM · CMA-ES Calibration ↗</a></h3>
-        <p data-i18n="p6_p">Documentation for station-wise CMA-ES calibration of a process-based model.</p>
-        <span class="tag">Python</span>
+        <span class="tag" data-i18n="tag_eco">Ecohydrology</span>
       </article>
     </div>
   </section>
@@ -672,6 +704,16 @@ const ZH = {
   link_code2: '代码 ↗',
   pub_note: '另有第一作者论文发表于地理空间类期刊。完整列表可来信索取，并将在记录更新后链接至此。',
   sec_projects: '开源项目',
+  series_badge: 'HydroMoE 系列',
+  hero_paper: 'CEE 论文 ↗',
+  hero_chip1: '550 个 CAMELS-US 流域',
+  hero_chip2: '中位 NSE 0.663',
+  tag_backbone: '物理骨架',
+  tag_calib: '参数率定',
+  more_head: '其他项目',
+  tag_prefilm: '径流预测',
+  tag_jh: 'Journal of Hydrology 论文 ↗',
+  tag_eco: '生态水文',
   p1_p: '基于混合专家（MoE）的流域径流预报深度学习模型：过程专家与神经专家配对，动态门控。',
   p2_p: '独立的六储库过程水文模型，固定预算率定——与神经专家并行使用的物理骨架。',
   p3_p: '静态条件（FiLM）深度学习径流预测框架——研究训练信息供给与时间结构如何影响泛化。',
