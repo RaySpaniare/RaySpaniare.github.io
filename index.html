@@ -271,6 +271,12 @@ a:hover{text-decoration:underline}
   position:absolute;bottom:52px;left:50%;transform:translateX(-50%);
   max-width:88vw;text-align:center;color:var(--text);font-size:14.5px;
 }
+.j-q1{
+  font-style:italic;font-weight:600;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.j-q2{font-style:italic;font-weight:600;color:#b9c8e8}
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -422,7 +428,7 @@ footer{
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
-      <p class="pub-venue"><em>Communications Earth &amp; Environment</em> 7 (2026) ·
+      <p class="pub-venue"><em class="j-q1">Communications Earth &amp; Environment</em> 7 (2026) ·
       <a href="https://doi.org/10.1038/s43247-026-03799-z" target="_blank" rel="noopener">doi:10.1038/s43247-026-03799-z</a> <button type="button" class="copy-btn" data-copy="10.1038/s43247-026-03799-z" data-i18n="copy_doi">Copy DOI</button></p>
       <p class="pub-abs" data-i18n="pub1_abs">HydroMoE pairs a process-based and a neural expert for each hydrological
       subprocess, with meteorology-responsive gates allocating weight between them. Across 550
@@ -439,7 +445,7 @@ footer{
     <article class="pub">
       <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
-      <p class="pub-venue"><em>Journal of Hydrology</em> 680 (2026) ·
+      <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
       <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
       <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
       spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
@@ -449,9 +455,17 @@ footer{
         <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
       </p>
     </article>
+    <article class="pub">
+      <h3>Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction</h3>
+      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, G. Wang, Y. Luo</p>
+      <p class="pub-venue"><em class="j-q2">Geo-Spatial Information Science</em> (2025) ·
+      <a href="https://doi.org/10.1080/10095020.2025.2598526" target="_blank" rel="noopener">doi:10.1080/10095020.2025.2598526</a> <button type="button" class="copy-btn" data-copy="10.1080/10095020.2025.2598526" data-i18n="copy_doi3">Copy DOI</button></p>
+      <p class="pub-abs" data-i18n="pub3_abs">A machine-learning method for downscaling land surface temperature, built on
+      feature interaction between Landsat 9 and Sentinel-2 — sharper thermal imagery for
+      land-surface and hydrological analysis.</p>
+    </article>
     </div>
-    <p class="pub-note" data-i18n="pub_note">Further first-author articles have appeared in geospatial journals.
-    A full list is available on request and will be linked here as records are updated.</p>
+    
   </section>
 
   <!-- ============ PROJECTS ============ -->
@@ -626,6 +640,8 @@ const ZH = {
   filter_all: '全部',
   copy_doi: '复制 DOI',
   copy_doi2: '复制 DOI',
+  copy_doi3: '复制 DOI',
+  pub3_abs: '一种机器学习地表温度降尺度方法，基于 Landsat 9 与 Sentinel-2 的特征交互——为陆面与水文分析提供更精细的热红外影像。',
   copy_email: '复制',
   sec_figures: '制图与图件',
   fig_intro: '制图是我研究手艺的一部分：双变量蜂窝图、核密度曲面与多面板主图，都按发表标准绘制。点击任意图可全屏查看。',
