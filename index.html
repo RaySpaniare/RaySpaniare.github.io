@@ -164,6 +164,27 @@ a:hover{text-decoration:underline}
 .contact-grid p{color:var(--muted);font-size:15.5px}
 .collab{margin-top:26px;color:var(--muted);font-size:15.5px;max-width:640px}
 
+
+/* ---------- publications: horizontal swipe ---------- */
+.pub-nav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.pub-arrow{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:20px;line-height:1;cursor:pointer;
+}
+.pub-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.pub-scroller{
+  display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:rgba(76,195,255,.4) transparent;
+}
+.pub-scroller::-webkit-scrollbar{height:6px}
+.pub-scroller::-webkit-scrollbar-thumb{background:rgba(76,195,255,.35);border-radius:3px}
+.pub-scroller .pub{
+  flex:0 0 min(600px,88%);scroll-snap-align:start;margin-bottom:0;
+  display:flex;flex-direction:column;
+}
+.pub-scroller .pub-links{margin-top:auto;padding-top:14px}
+
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -199,20 +220,7 @@ footer{
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="avatar-badge" aria-hidden="true">
-      <svg viewBox="0 0 120 120" width="118" height="118">
-        <defs>
-          <linearGradient id="avgrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4cc3ff"/>
-            <stop offset="1" stop-color="#38e0c8"/>
-          </linearGradient>
-        </defs>
-        <circle cx="60" cy="60" r="57" fill="#111c36"/>
-        <circle cx="60" cy="60" r="57" fill="none" stroke="url(#avgrad)" stroke-width="3"/>
-        <circle cx="60" cy="60" r="48" fill="none" stroke="url(#avgrad)" stroke-width="1" opacity="0.45"/>
-        <text x="60" y="76" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="42" font-weight="600" fill="url(#avgrad)">袁</text>
-      </svg>
-    </div>
+      <img class="avatar" src="https://github.com/RaySpaniare.png?size=240" alt="Wenrui Yuan">
       <p class="eyebrow" data-i18n="hero_eyebrow">Institute of Geographic Sciences and Natural Resources Research · Chinese Academy of Sciences</p>
       <h1>Wenrui Yuan <span class="cn">袁文锐</span></h1>
       <p class="tagline" data-i18n="hero_tagline">When to trust physics, and when to trust AI?</p>
@@ -287,7 +295,12 @@ footer{
   <section id="publications" class="section reveal">
     <h2><span class="sec-no">03</span> <span data-i18n="sec_pubs">Selected publications</span></h2>
 
-    <article class="pub featured">
+    <div class="pub-nav">
+      <button type="button" class="pub-arrow" id="pubPrev" aria-label="Previous">‹</button>
+      <button type="button" class="pub-arrow" id="pubNext" aria-label="Next">›</button>
+    </div>
+    <div class="pub-scroller" id="pubScroller">
+<article class="pub featured">
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
@@ -318,7 +331,7 @@ footer{
         <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
       </p>
     </article>
-
+    </div>
     <p class="pub-note" data-i18n="pub_note">Further first-author articles have appeared in geospatial journals.
     A full list is available on request and will be linked here as records are updated.</p>
   </section>
@@ -497,6 +510,14 @@ toggleBtn.addEventListener('click', () => {
   setLang(document.documentElement.lang === 'zh-CN' ? 'en' : 'zh');
 });
 
+
+// ---------- publications arrows ----------
+const scroller = document.getElementById('pubScroller');
+if (scroller) {
+  const step = () => Math.min(scroller.clientWidth * 0.9, 620);
+  document.getElementById('pubPrev').addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('pubNext').addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
+}
 </script>
 </body>
 </html>
