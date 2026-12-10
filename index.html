@@ -8,7 +8,176 @@
 <link rel="icon" href="https://github.com/RaySpaniare.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --bg:#0b1220;
+  --bg-soft:#0f1830;
+  --surface:#111c36;
+  --line:rgba(148,180,255,.16);
+  --text:#e8eefc;
+  --muted:#9db1d8;
+  --accent:#4cc3ff;
+  --accent-2:#38e0c8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(1100px 500px at 85% -5%, rgba(76,195,255,.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(56,224,200,.07), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px clamp(20px,5vw,56px);
+  background:rgba(11,18,32,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--text)}
+.brand:hover{text-decoration:none}
+.brand-cn{font-family:"Noto Serif SC",serif;color:var(--muted);font-size:16px;margin-left:4px}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{color:var(--muted);font-size:14.5px;font-weight:500}
+.nav nav a:hover{color:var(--text);text-decoration:none}
+.nav-cta{border:1px solid var(--line);border-radius:999px;padding:5px 16px;color:var(--text)!important}
+.nav-cta:hover{border-color:var(--accent)}
+.lang-btn{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06263b;
+  border:none;border-radius:999px;padding:6px 16px;font-weight:700;font-size:13.5px;
+  cursor:pointer;font-family:var(--sans);
+}
+.lang-btn:hover{filter:brightness(1.08)}
+@media(max-width:760px){.nav nav a:not(.nav-cta){display:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:88px clamp(20px,5vw,56px) 0;overflow:hidden}
+.hero-inner{max-width:880px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.avatar{
+  width:118px;height:118px;border-radius:50%;
+  border:3px solid rgba(76,195,255,.55);
+  box-shadow:0 0 0 8px rgba(76,195,255,.08),0 18px 40px rgba(0,0,0,.45);
+}
+.eyebrow{
+  margin-top:26px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);font-weight:600;
+}
+.hero h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(42px,7vw,68px);line-height:1.08;margin-top:10px;
+}
+.hero h1 .cn{font-family:"Noto Serif SC",serif;font-size:.62em;color:var(--muted);margin-left:10px;white-space:nowrap}
+.tagline{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(20px,3.4vw,27px);color:var(--accent);margin-top:16px;
+}
+.hero-sub{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:16.5px}
+.hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{border-radius:999px;padding:10px 24px;font-weight:600;font-size:15px}
+.btn:hover{text-decoration:none}
+.btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06263b}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent)}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  max-width:880px;margin:52px auto 64px;
+}
+.stat{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 14px;text-align:left;
+}
+.stat strong{
+  display:block;font-family:var(--serif);font-size:30px;font-weight:600;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.hydro{display:block;width:100%;height:110px;margin-top:-6px}
+.hydro-fill{fill:rgba(76,195,255,.10)}
+.hydro-line{fill:none;stroke:var(--accent);stroke-width:2.2;opacity:.75}
+
+/* ---------- sections ---------- */
+.section{max-width:880px;margin:0 auto;padding:64px clamp(20px,5vw,56px) 8px}
+.section h2{
+  font-family:var(--serif);font-weight:600;font-size:30px;margin-bottom:26px;
+  display:flex;align-items:baseline;gap:14px;
+}
+.sec-no{font-size:14px;color:var(--accent-2);font-family:var(--sans);font-weight:700;letter-spacing:.1em}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;color:var(--muted);font-size:16px}
+.two-col strong{color:var(--text)}
+@media(max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;
+  transition:transform .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:rgba(76,195,255,.45)}
+.card h3{font-size:17.5px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{
+  display:inline-block;margin-top:14px;font-size:12px;font-weight:600;color:var(--accent-2);
+  border:1px solid rgba(56,224,200,.35);border-radius:999px;padding:2px 12px;
+}
+
+/* ---------- publications ---------- */
+.pub{
+  border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:16px;background:var(--bg-soft);
+}
+.pub.featured{
+  background:linear-gradient(160deg,rgba(76,195,255,.10),rgba(56,224,200,.05) 55%,var(--bg-soft));
+  border-color:rgba(76,195,255,.4);
+}
+.pub-badge{
+  display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#06263b;background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  border-radius:999px;padding:3px 14px;margin-bottom:14px;
+}
+.pub h3{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.35}
+.pub-authors{margin-top:8px;font-size:15px;color:var(--text)}
+.pub-venue{margin-top:2px;font-size:14.5px;color:var(--muted)}
+.pub-abs{margin-top:12px;font-size:15px;color:var(--muted)}
+.pub-links{margin-top:14px;display:flex;gap:20px;font-weight:600;font-size:14.5px}
+.pub-note{color:var(--muted);font-size:14.5px;margin-top:6px}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.contact-label{
+  display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent-2);margin:14px 0 4px;
+}
+.contact-label:first-child{margin-top:0}
+.contact-grid p{color:var(--muted);font-size:15.5px}
+.collab{margin-top:26px;color:var(--muted);font-size:15.5px;max-width:640px}
+
+footer{
+  margin-top:80px;padding:28px 20px;text-align:center;
+  border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
+}
+
+/* ---------- reveal animation ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+</style>
 </head>
 <body>
 
@@ -30,7 +199,20 @@
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-inner">
-      <img class="avatar" src="https://github.com/RaySpaniare.png?size=240" alt="Wenrui Yuan">
+      <div class="avatar-badge" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="118" height="118">
+        <defs>
+          <linearGradient id="avgrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4cc3ff"/>
+            <stop offset="1" stop-color="#38e0c8"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="57" fill="#111c36"/>
+        <circle cx="60" cy="60" r="57" fill="none" stroke="url(#avgrad)" stroke-width="3"/>
+        <circle cx="60" cy="60" r="48" fill="none" stroke="url(#avgrad)" stroke-width="1" opacity="0.45"/>
+        <text x="60" y="76" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="42" font-weight="600" fill="url(#avgrad)">袁</text>
+      </svg>
+    </div>
       <p class="eyebrow" data-i18n="hero_eyebrow">Institute of Geographic Sciences and Natural Resources Research · Chinese Academy of Sciences</p>
       <h1>Wenrui Yuan <span class="cn">袁文锐</span></h1>
       <p class="tagline" data-i18n="hero_tagline">When to trust physics, and when to trust AI?</p>
@@ -224,6 +406,97 @@
   <p data-i18n="footer">© 2026 Wenrui Yuan · Built with plain HTML/CSS · Hosted on GitHub Pages</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+// ---------- Reveal sections on scroll ----------
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// ---------- 中英文切换 / EN–ZH toggle ----------
+const ZH = {
+  nav_about: '关于',
+  nav_research: '研究方向',
+  nav_pubs: '发表论文',
+  nav_projects: '开源项目',
+  nav_outputs: '专利与软件',
+  nav_contact: '联系',
+  hero_eyebrow: '中国科学院地理科学与资源研究所',
+  hero_tagline: '什么时候该相信物理，什么时候该相信 AI？',
+  hero_sub: '我构建的水文模型让过程机理方程与神经网络分工协作——各做其最擅长的事——并在成百上千个流域上检验，而不是只挑几个。我的目标是：模型不仅要准，还要物理上可解释，并诚实地标明它在哪里失效。',
+  hero_btn_pubs: '精选出版物',
+  hero_btn_email: '邮件 ↗',
+  stat1: 'HydroMoE 基准流域数（CAMELS-US）',
+  stat2: '第一作者期刊论文（CEE · JH · Geospatial）',
+  stat3: '发明专利 · 软件著作权',
+  stat4: 'GitHub 开源仓库',
+  sec_about: '关于我',
+  about_p1: '我是<strong>中国科学院地理科学与资源研究所</strong>2024 级硕士研究生（研三），在胡实老师课题组开展工作。我的研究位于水文学与机器学习的交叉点：大样本水文学、物理–AI 融合建模、生态水文学与干旱传播，并以遥感与地理空间分析为支撑。',
+  about_p2: '我独立完成从科学问题凝练、研究方案设计、模型开发、数据处理到论文撰写的全流程。我最在意的是机制与证据：性能提升只有在能说清<em>为什么</em>发生、对哪些流域成立、在哪里失效时，才真正有意思。',
+  sec_research: '研究方向',
+  r1_t: '大样本水文学',
+  r1_p: '同时从成千上万个流域中学习水文行为——并刻画模型在哪里能泛化、在哪里失效，以及环境覆盖度为什么决定这两者。',
+  r2_t: '物理–AI 融合建模',
+  r2_p: '按水文过程逐一为过程方程与神经网络专家配对：物理对的地方靠物理，物理不对的地方靠数据——而两者之间的权重分配本身，就成为可解释的证据。',
+  r3_t: '生态水文学与干旱传播',
+  r3_p: '气象干旱如何变成土壤与生态干旱，初始土壤湿度与土地利用如何影响这一传播过程，以及它对供水优先级意味着什么。',
+  r4_t: '遥感与地理空间分析',
+  r4_p: '把卫星与网格化产品转化为水文证据——地表水、土壤盐碱、冻融状态——覆盖区域到全球尺度。',
+  sec_pubs: '精选出版物',
+  pub1_badge: '重点 · Communications Earth & Environment',
+  pub1_abs: 'HydroMoE 为每个水文子过程配对一个过程专家与一个神经专家，由气象响应门控在两者间分配权重。在 550 个 CAMELS-US 流域的独立测试期上，中位 NSE 达 0.663、KGE 达 0.638——且学到的门控权重具有物理可解释性：暴雨时径流专家被激活，季节节律与融雪和蒸散发同步，空间格局与 Köppen–Geiger 气候带对应。',
+  link_code: '代码 ↗',
+  link_behind: '论文背后 ↗',
+  pub2_abs: '面向时空土壤水分动态的物理–AI 通用微分方程（UDE）混合框架：让宏观水力行为从数据中涌现，同时保持控制方程的物理结构——即开源项目 HPA-UDE 背后的框架。',
+  link_code2: '代码 ↗',
+  pub_note: '另有第一作者论文发表于地理空间类期刊。完整列表可来信索取，并将在记录更新后链接至此。',
+  sec_projects: '开源项目',
+  p1_p: '基于混合专家（MoE）的流域径流预报深度学习模型：过程专家与神经专家配对，动态门控。',
+  p2_p: '独立的六储库过程水文模型，固定预算率定——与神经专家并行使用的物理骨架。',
+  p3_p: '静态条件（FiLM）深度学习径流预测框架——研究训练信息供给与时间结构如何影响泛化。',
+  p4_p: '基于通用微分方程的物理感知深度学习框架，面向水文过程模拟。',
+  p5_p: '先验引导的动态生态水文建模：因果门控 Mamba、人类取用水输入与可微 ODE，用于靶向水调控诊断。',
+  p6_p: '过程模型逐站 CMA-ES 率定的文档与说明。',
+  sec_outputs: '专利与软件',
+  out_p1: '<strong>2 项发明专利</strong>与<strong>6 项软件著作权</strong>，集中于水文混合建模及相关工具，包括 HydroMoE 系列与生态水文建模软件。详情可来信索取。',
+  out_p2: '我的工作原则：先用预实验验证科学现象，再决定规模；优先复用已有结果与缓存，不默认重训；保持数据版本、代码与图件可复现——条件允许时，代码与数据在 GitHub 与 Zenodo 上开放管理。',
+  sec_contact: '联系方式',
+  c_affil_label: '单位',
+  c_affil: '中国科学院地理科学与资源研究所<br>北京市朝阳区大屯路甲 11 号，100101',
+  c_email_label: '邮箱',
+  c_collab: '欢迎交流混合水文建模、大样本基准，以及物理–AI 模型在哪里失效。联系我最快的方式是邮件。',
+  footer: '© 2026 袁文锐 · 原生 HTML/CSS 构建 · 托管于 GitHub Pages'
+};
+
+const i18nEls = document.querySelectorAll('[data-i18n]');
+const EN = {};
+i18nEls.forEach((el) => { EN[el.dataset.i18n] = el.innerHTML; });
+
+const toggleBtn = document.getElementById('lang-toggle');
+
+function setLang(lang) {
+  i18nEls.forEach((el) => {
+    const key = el.dataset.i18n;
+    el.innerHTML = lang === 'zh' ? (ZH[key] ?? EN[key]) : EN[key];
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  toggleBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+  try { localStorage.setItem('site-lang', lang); } catch (e) { /* private mode */ }
+}
+
+let saved = 'en';
+try { saved = localStorage.getItem('site-lang') || 'en'; } catch (e) { /* ignore */ }
+if (saved === 'zh') setLang('zh');
+
+toggleBtn.addEventListener('click', () => {
+  setLang(document.documentElement.lang === 'zh-CN' ? 'en' : 'zh');
+});
+
+</script>
 </body>
 </html>
