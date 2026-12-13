@@ -67,7 +67,7 @@ a:hover{text-decoration:underline}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:88px clamp(20px,5vw,56px) 0;overflow:hidden}
-.hero-inner{max-width:880px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.hero-inner{max-width:960px;margin:0 auto;text-align:center;position:relative;z-index:2}
 .avatar{
   width:208px;height:208px;border-radius:50%;
   border:3px solid rgba(76,195,255,.55);
@@ -113,7 +113,7 @@ a:hover{text-decoration:underline}
 .hydro-line{fill:none;stroke:var(--accent);stroke-width:2.2;opacity:.75}
 
 /* ---------- sections ---------- */
-.section{max-width:880px;margin:0 auto;padding:64px clamp(20px,5vw,56px) 8px}
+.section{max-width:960px;margin:0 auto;padding:64px clamp(20px,5vw,56px) 8px}
 .section h2{
   font-family:var(--serif);font-weight:600;font-size:30px;margin-bottom:26px;
   display:flex;align-items:baseline;gap:14px;
@@ -319,6 +319,40 @@ a:hover{text-decoration:underline}
 }
 .avatar.face.back{transform:rotateY(180deg)}
 .hero-lab{color:var(--accent-2);font-size:14.5px;letter-spacing:.05em;margin-top:6px}
+.timeline{position:relative;margin-top:10px}
+.timeline::before{
+  content:'';position:absolute;left:117px;top:14px;bottom:14px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2) 55%,rgba(160,108,213,.65));
+  opacity:.55;
+}
+.tl-item{
+  display:grid;grid-template-columns:96px 44px 1fr;align-items:start;
+  margin-bottom:22px;
+}
+.tl-item:last-child{margin-bottom:4px}
+.tl-date{
+  text-align:right;padding-top:24px;font-family:var(--serif);
+  font-size:19px;font-weight:600;color:var(--text);line-height:1.25;
+}
+.tl-note{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.tl-node{
+  width:13px;height:13px;border-radius:50%;margin:30px auto 0;
+  background:var(--bg);border:3px solid var(--accent-2);position:relative;z-index:1;
+}
+.tl-node-featured{
+  width:17px;height:17px;margin-top:28px;border:none;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 0 5px rgba(76,195,255,.16),0 0 18px rgba(76,195,255,.45);
+}
+.timeline .pub{margin-bottom:0}
+@media (max-width:640px){
+  .timeline::before{left:11px}
+  .tl-item{grid-template-columns:24px 1fr}
+  .tl-date{grid-column:2;text-align:left;padding-top:0;margin-bottom:8px}
+  .tl-node{grid-column:1;grid-row:1/span 2;margin-top:6px}
+  .tl-node-featured{margin-top:4px}
+  .tl-card{grid-column:2}
+}
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -467,12 +501,28 @@ footer{
   <section id="publications" class="section reveal">
     <h2><span class="sec-no">03</span> <span data-i18n="sec_pubs">Selected publications</span></h2>
 
-    <div class="pub-nav">
-      <button type="button" class="pub-arrow" id="pubPrev" aria-label="Previous">‹</button>
-      <button type="button" class="pub-arrow" id="pubNext" aria-label="Next">›</button>
+    <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2026.11</div>
+      <div class="tl-node"></div>
+      <div class="tl-card"><article class="pub">
+      <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
+      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
+      <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
+      <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
+      <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
+      spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
+      from data while the governing structure stays physical — the framework behind the
+      open-source HPA-UDE project.</p>
+      <p class="pub-links">
+        <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
+      </p>
+    </article></div>
     </div>
-    <div class="pub-scroller" id="pubScroller">
-<article class="pub featured">
+    <div class="tl-item">
+      <div class="tl-date">2026.07</div>
+      <div class="tl-node tl-node-featured"></div>
+      <div class="tl-card"><article class="pub featured">
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
@@ -488,22 +538,12 @@ footer{
         <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener" data-i18n="link_code">Code ↗</a>
         <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener" data-i18n="link_behind">Behind the paper ↗</a>
       </p>
-    </article>
-
-    <article class="pub">
-      <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
-      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
-      <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
-      <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
-      <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
-      spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
-      from data while the governing structure stays physical — the framework behind the
-      open-source HPA-UDE project.</p>
-      <p class="pub-links">
-        <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
-      </p>
-    </article>
-    <article class="pub">
+    </article></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2025<span class="tl-note" data-i18n="tl_online">online first</span></div>
+      <div class="tl-node"></div>
+      <div class="tl-card"><article class="pub">
       <h3>Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, G. Wang, Y. Luo</p>
       <p class="pub-venue"><em class="j-q2">Geo-Spatial Information Science</em> (2025) ·
@@ -511,9 +551,9 @@ footer{
       <p class="pub-abs" data-i18n="pub3_abs">A machine-learning method for downscaling land surface temperature, built on
       feature interaction between Landsat 9 and Sentinel-2 — sharper thermal imagery for
       land-surface and hydrological analysis.</p>
-    </article>
+    </article></div>
     </div>
-    
+    </div>
   </section>
 
   <!-- ============ PROJECTS ============ -->
@@ -708,6 +748,7 @@ const ZH = {
   copy_doi2: '复制 DOI',
   copy_doi3: '复制 DOI',
   pub3_abs: '一种机器学习地表温度降尺度方法，基于 Landsat 9 与 Sentinel-2 的特征交互——为陆面与水文分析提供更精细的热红外影像。',
+  tl_online: '在线发表',
   copy_email: '复制',
   sec_figures: '制图与图件',
   fig_intro: '制图是我研究手艺的一部分：双变量蜂窝图、核密度曲面与多面板主图，都按发表标准绘制。点击任意图可全屏查看。',
@@ -790,13 +831,6 @@ toggleBtn.addEventListener('click', () => {
 });
 
 
-// ---------- publications arrows ----------
-const scroller = document.getElementById('pubScroller');
-if (scroller) {
-  const step = () => Math.min(scroller.clientWidth * 0.9, 620);
-  document.getElementById('pubPrev').addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
-  document.getElementById('pubNext').addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
-}
 
 // ---------- reading progress + scrollspy ----------
 const progressBar = document.getElementById('progress');
