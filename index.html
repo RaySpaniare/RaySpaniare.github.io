@@ -356,6 +356,8 @@ a:hover{text-decoration:underline}
   .rail-label{font-size:15px;white-space:nowrap}
   .rail-label small{display:none}
 }
+.card-bullet{margin-top:12px;font-size:14.5px;color:var(--muted);line-height:1.65}
+.bullet-dot{color:var(--accent-2);font-weight:700;margin-right:2px}
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
@@ -481,26 +483,24 @@ footer{
         <p data-i18n="r1_p">Pairing process-based equations with neural experts, process by process, so a model can
         lean on physics where physics is right and on data where it is not — with the balance
         itself becoming interpretable evidence.</p>
+        <p class="card-bullet" data-i18n="r1_b"><span class="bullet-dot">•</span> Large-sample hydrology: learning
+        from thousands of catchments at once, and mapping where models generalise, where they fail,
+        and why environmental coverage decides both.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="r2_t">Large-sample hydrology</h3>
-        <p data-i18n="r2_p">Learning hydrological behaviour from thousands of catchments at once — and mapping
-        where models generalise, where they fail, and why environmental coverage decides both.</p>
-      </article>
-      <article class="card">
-        <h3 data-i18n="r3_t">Remote sensing &amp; geoinformatics</h3>
-        <p data-i18n="r3_p">Turning satellite and gridded products into hydrological evidence — surface water,
+        <h3 data-i18n="r2_t">Remote sensing &amp; geoinformatics</h3>
+        <p data-i18n="r2_p">Turning satellite and gridded products into hydrological evidence — surface water,
         soil salinity, freeze–thaw state — at regional to global scales.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="r4_t">Atmospheric science</h3>
-        <p data-i18n="r4_p">Land–atmosphere energy exchange, surface freeze–thaw and near-surface air temperature —
+        <h3 data-i18n="r3_t">Atmospheric science</h3>
+        <p data-i18n="r3_p">Land–atmosphere energy exchange, surface freeze–thaw and near-surface air temperature —
         how the surface and the air above it heat, cool and drift apart, and what that means for
         the climate record.</p>
       </article>
       <article class="card">
-        <h3 data-i18n="r5_t">Urban environment &amp; ecology</h3>
-        <p data-i18n="r5_p">Urban thermal environment and land surface temperature, floodwater as an ecological
+        <h3 data-i18n="r4_t">Urban environment &amp; ecology</h3>
+        <p data-i18n="r4_p">Urban thermal environment and land surface temperature, floodwater as an ecological
         resource, and how built and natural systems respond to water and heat stress.</p>
       </article>
     </div>
@@ -774,14 +774,13 @@ const ZH = {
   sec_research: '研究方向',
   r1_t: '物理–AI 融合建模',
   r1_p: '按水文过程逐一为过程方程与神经网络专家配对：物理对的地方靠物理，物理不对的地方靠数据——而两者之间的权重分配本身，就成为可解释的证据。',
-  r2_t: '大样本水文学',
-  r2_p: '同时从成千上万个流域中学习水文行为——并刻画模型在哪里能泛化、在哪里失效，以及环境覆盖度为什么决定这两者。',
-  r3_t: '遥感与地理信息',
-  r3_p: '把卫星与网格化产品转化为水文证据——地表水、土壤盐碱、冻融状态——覆盖区域到全球尺度。',
-  r4_t: '大气科学',
-  r4_p: '陆–气能量交换、地表冻融与近地面气温——地表与上空大气如何升温、降温、彼此偏离，以及这对气候记录意味着什么。',
-  r5_p: '城市热环境与地表温度、洪水资源的生态利用，以及建成环境与生态系统如何响应水分与热胁迫。',
-  r5_t: '城市环境与生态',
+  r1_b: '<span class="bullet-dot">•</span> 大样本水文学：同时从成千上万个流域中学习水文行为，并刻画模型在哪里能泛化、在哪里失效，以及环境覆盖度为什么决定这两者。',
+  r2_t: '遥感与地理信息',
+  r2_p: '把卫星与网格化产品转化为水文证据——地表水、土壤盐碱、冻融状态——覆盖区域到全球尺度。',
+  r3_t: '大气科学',
+  r3_p: '陆–气能量交换、地表冻融与近地面气温——地表与上空大气如何升温、降温、彼此偏离，以及这对气候记录意味着什么。',
+  r4_t: '城市环境与生态',
+  r4_p: '城市热环境与地表温度、洪水资源的生态利用，以及建成环境与生态系统如何响应水分与热胁迫。',
   sec_pubs: '精选出版物',
   pub1_badge: '重点 · Communications Earth & Environment',
   pub1_abs: 'HydroMoE 为每个水文子过程配对一个过程专家与一个神经专家，由气象响应门控在两者间分配权重。在 550 个 CAMELS-US 流域的独立测试期上，中位 NSE 达 0.663、KGE 达 0.638——且学到的门控权重具有物理可解释性：暴雨时径流专家被激活，季节节律与融雪和蒸散发同步，空间格局与 Köppen–Geiger 气候带对应。',
