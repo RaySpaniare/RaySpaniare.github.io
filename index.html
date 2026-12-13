@@ -512,8 +512,8 @@ footer{
 
     <div class="pub-layout">
     <div class="pub-rail" role="group" aria-label="Publication timeline">
-      <button type="button" class="rail-item active" data-idx="0"><span class="rail-dot"></span><span class="rail-label">2026.09<small>Journal of Hydrology</small></span></button>
-      <button type="button" class="rail-item" data-idx="1"><span class="rail-dot rail-dot-featured"></span><span class="rail-label">2026.07<small>Communications Earth &amp; Environment</small></span></button>
+      <button type="button" class="rail-item" data-idx="1"><span class="rail-dot"></span><span class="rail-label">2026.09<small>Journal of Hydrology</small></span></button>
+      <button type="button" class="rail-item active" data-idx="0"><span class="rail-dot rail-dot-featured"></span><span class="rail-label">2026.07<small>Communications Earth &amp; Environment</small></span></button>
       <button type="button" class="rail-item" data-idx="2"><span class="rail-dot"></span><span class="rail-label">2025.12<small>Geo-Spatial Information Science</small></span></button>
     </div>
     <div class="pub-main">
@@ -522,19 +522,6 @@ footer{
         <button type="button" class="pub-arrow" id="pubNext" aria-label="Next">›</button>
       </div>
       <div class="pub-scroller" id="pubScroller">
-<article class="pub">
-      <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
-      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
-      <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
-      <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
-      <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
-      spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
-      from data while the governing structure stays physical — the framework behind the
-      open-source HPA-UDE project.</p>
-      <p class="pub-links">
-        <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
-      </p>
-    </article>
 <article class="pub featured">
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
@@ -550,6 +537,19 @@ footer{
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener" data-i18n="link_code">Code ↗</a>
         <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener" data-i18n="link_behind">Behind the paper ↗</a>
+      </p>
+    </article>
+<article class="pub">
+      <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
+      <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
+      <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
+      <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
+      <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
+      spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
+      from data while the governing structure stays physical — the framework behind the
+      open-source HPA-UDE project.</p>
+      <p class="pub-links">
+        <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
       </p>
     </article>
 <article class="pub">
@@ -858,7 +858,7 @@ if (pubScroller) {
   let current = 0;
   const setActive = (i) => {
     if (i === current) return; current = i;
-    railItems.forEach((b, j) => b.classList.toggle('active', j === i));
+    railItems.forEach((b) => b.classList.toggle('active', +b.dataset.idx === i));
   };
   pubScroller.addEventListener('scroll', () => {
     const base = pubScroller.getBoundingClientRect().left;
