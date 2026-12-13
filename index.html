@@ -319,39 +319,42 @@ a:hover{text-decoration:underline}
 }
 .avatar.face.back{transform:rotateY(180deg)}
 .hero-lab{color:var(--accent-2);font-size:14.5px;letter-spacing:.05em;margin-top:6px}
-.timeline{position:relative;margin-top:10px}
-.timeline::before{
-  content:'';position:absolute;left:117px;top:14px;bottom:14px;width:2px;border-radius:2px;
+.pub-layout{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:start}
+.pub-rail{position:relative;display:flex;flex-direction:column;gap:8px;padding:44px 0 0 2px}
+.pub-rail::before{
+  content:'';position:absolute;left:10px;top:56px;bottom:26px;width:2px;border-radius:2px;
   background:linear-gradient(180deg,var(--accent),var(--accent-2) 55%,rgba(160,108,213,.65));
-  opacity:.55;
+  opacity:.5;
 }
-.tl-item{
-  display:grid;grid-template-columns:96px 44px 1fr;align-items:start;
-  margin-bottom:22px;
+.rail-item{
+  display:flex;align-items:flex-start;gap:14px;text-align:left;cursor:pointer;
+  background:none;border:none;padding:10px 6px;font-family:var(--sans);position:relative;z-index:1;
 }
-.tl-item:last-child{margin-bottom:4px}
-.tl-date{
-  text-align:right;padding-top:24px;font-family:var(--serif);
-  font-size:19px;font-weight:600;color:var(--text);line-height:1.25;
+.rail-dot{
+  flex:0 0 auto;width:13px;height:13px;border-radius:50%;margin-top:4px;
+  background:var(--bg);border:3px solid rgba(157,177,216,.55);transition:all .25s;
 }
-.tl-note{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
-.tl-node{
-  width:13px;height:13px;border-radius:50%;margin:30px auto 0;
-  background:var(--bg);border:3px solid var(--accent-2);position:relative;z-index:1;
+.rail-dot-featured{border-color:var(--accent)}
+.rail-label{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--muted);line-height:1.25;transition:color .25s}
+.rail-label small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--muted);opacity:.75;margin-top:2px;line-height:1.35}
+.rail-item:hover .rail-label{color:var(--text)}
+.rail-item.active .rail-label{
+  background:linear-gradient(100deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.tl-node-featured{
-  width:17px;height:17px;margin-top:28px;border:none;
+.rail-item.active .rail-dot{
+  border:none;width:17px;height:17px;margin-top:2px;margin-left:-2px;
   background:linear-gradient(120deg,var(--accent),var(--accent-2));
-  box-shadow:0 0 0 5px rgba(76,195,255,.16),0 0 18px rgba(76,195,255,.45);
+  box-shadow:0 0 0 5px rgba(76,195,255,.16),0 0 16px rgba(76,195,255,.45);
 }
-.timeline .pub{margin-bottom:0}
-@media (max-width:640px){
-  .timeline::before{left:11px}
-  .tl-item{grid-template-columns:24px 1fr}
-  .tl-date{grid-column:2;text-align:left;padding-top:0;margin-bottom:8px}
-  .tl-node{grid-column:1;grid-row:1/span 2;margin-top:6px}
-  .tl-node-featured{margin-top:4px}
-  .tl-card{grid-column:2}
+.pub-main{min-width:0}
+@media (max-width:720px){
+  .pub-layout{grid-template-columns:1fr;gap:6px}
+  .pub-rail{flex-direction:row;padding:6px 0 2px;overflow-x:auto}
+  .pub-rail::before{display:none}
+  .rail-item{padding:6px 10px 6px 2px}
+  .rail-label{font-size:15px;white-space:nowrap}
+  .rail-label small{display:none}
 }
 footer{
   margin-top:80px;padding:28px 20px;text-align:center;
@@ -501,11 +504,19 @@ footer{
   <section id="publications" class="section reveal">
     <h2><span class="sec-no">03</span> <span data-i18n="sec_pubs">Selected publications</span></h2>
 
-    <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-date">2026.11</div>
-      <div class="tl-node"></div>
-      <div class="tl-card"><article class="pub">
+    <div class="pub-layout">
+    <div class="pub-rail" role="group" aria-label="Publication timeline">
+      <button type="button" class="rail-item active" data-idx="0"><span class="rail-dot"></span><span class="rail-label">2026.11<small>Journal of Hydrology</small></span></button>
+      <button type="button" class="rail-item" data-idx="1"><span class="rail-dot rail-dot-featured"></span><span class="rail-label">2026.07<small>Communications Earth &amp; Environment</small></span></button>
+      <button type="button" class="rail-item" data-idx="2"><span class="rail-dot"></span><span class="rail-label">2025<small>Geo-Spatial Information Science</small></span></button>
+    </div>
+    <div class="pub-main">
+      <div class="pub-nav">
+        <button type="button" class="pub-arrow" id="pubPrev" aria-label="Previous">‹</button>
+        <button type="button" class="pub-arrow" id="pubNext" aria-label="Next">›</button>
+      </div>
+      <div class="pub-scroller" id="pubScroller">
+<article class="pub">
       <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
       <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
@@ -517,12 +528,8 @@ footer{
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
       </p>
-    </article></div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">2026.07</div>
-      <div class="tl-node tl-node-featured"></div>
-      <div class="tl-card"><article class="pub featured">
+    </article>
+<article class="pub featured">
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
@@ -538,12 +545,8 @@ footer{
         <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener" data-i18n="link_code">Code ↗</a>
         <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener" data-i18n="link_behind">Behind the paper ↗</a>
       </p>
-    </article></div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">2025<span class="tl-note" data-i18n="tl_online">online first</span></div>
-      <div class="tl-node"></div>
-      <div class="tl-card"><article class="pub">
+    </article>
+<article class="pub">
       <h3>Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, G. Wang, Y. Luo</p>
       <p class="pub-venue"><em class="j-q2">Geo-Spatial Information Science</em> (2025) ·
@@ -551,7 +554,8 @@ footer{
       <p class="pub-abs" data-i18n="pub3_abs">A machine-learning method for downscaling land surface temperature, built on
       feature interaction between Landsat 9 and Sentinel-2 — sharper thermal imagery for
       land-surface and hydrological analysis.</p>
-    </article></div>
+    </article>
+      </div>
     </div>
     </div>
   </section>
@@ -831,6 +835,35 @@ toggleBtn.addEventListener('click', () => {
 });
 
 
+
+// ---------- publications: arrows + timeline rail ----------
+const pubScroller = document.getElementById('pubScroller');
+if (pubScroller) {
+  const pubCards = [...pubScroller.querySelectorAll('.pub')];
+  const railItems = [...document.querySelectorAll('.rail-item')];
+  const goTo = (i) => {
+    const card = pubCards[i]; if (!card) return;
+    const target = pubScroller.scrollLeft + (card.getBoundingClientRect().left - pubScroller.getBoundingClientRect().left) - 2;
+    pubScroller.scrollTo({ left: target, behavior: 'smooth' });
+  };
+  railItems.forEach((btn) => btn.addEventListener('click', () => goTo(+btn.dataset.idx)));
+  let current = 0;
+  const setActive = (i) => {
+    if (i === current) return; current = i;
+    railItems.forEach((b, j) => b.classList.toggle('active', j === i));
+  };
+  pubScroller.addEventListener('scroll', () => {
+    const base = pubScroller.getBoundingClientRect().left;
+    let best = 0, bestDist = Infinity;
+    pubCards.forEach((card, i) => {
+      const d = Math.abs(card.getBoundingClientRect().left - base);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    setActive(best);
+  }, { passive: true });
+  document.getElementById('pubPrev').addEventListener('click', () => goTo(Math.max(0, current - 1)));
+  document.getElementById('pubNext').addEventListener('click', () => goTo(Math.min(pubCards.length - 1, current + 1)));
+}
 
 // ---------- reading progress + scrollspy ----------
 const progressBar = document.getElementById('progress');
