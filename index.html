@@ -964,8 +964,15 @@ document.querySelectorAll('[data-ptab]').forEach((btn) => {
 // ---------- avatar: tap toggles flip on touch devices ----------
 const avatarFlip = document.getElementById('avatarFlip');
 if (avatarFlip) {
-  avatarFlip.addEventListener('mouseenter', () => avatarFlip.classList.add('flipped'));
-  avatarFlip.addEventListener('click', () => avatarFlip.classList.toggle('flipped'));
+  let autoTimers = [];
+  const cancelAuto = () => { autoTimers.forEach(clearTimeout); autoTimers = []; };
+  avatarFlip.addEventListener('mouseenter', () => { cancelAuto(); avatarFlip.classList.add('flipped'); });
+  avatarFlip.addEventListener('click', () => { cancelAuto(); avatarFlip.classList.toggle('flipped'); });
+  // ---------- avatar: auto flip once on load (front -> Tom -> front) ----------
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    autoTimers.push(setTimeout(() => avatarFlip.classList.add('flipped'), 700));
+    autoTimers.push(setTimeout(() => avatarFlip.classList.remove('flipped'), 700 + 800 + 1400));
+  }
 }
 </script>
 
