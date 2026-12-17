@@ -86,6 +86,9 @@ a:hover{text-decoration:underline}
   font-size:clamp(20px,3.4vw,27px);color:var(--accent);margin-top:16px;
 }
 .hero-sub{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:16.5px}
+.motto{margin:26px auto 0;max-width:680px}
+.motto-cn{font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.06em;color:var(--text)}
+.motto-en{margin-top:6px;font-size:13px;color:var(--muted);font-style:italic}
 .hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 .btn{border-radius:999px;padding:10px 24px;font-weight:600;font-size:15px}
 .btn:hover{text-decoration:none}
@@ -409,6 +412,10 @@ footer{
       share the work — each doing what it does best — and test them across hundreds to thousands of
       catchments, not a handful. My goal is models that are not only accurate, but physically
       interpretable and honest about where they fail.</p>
+      <div class="motto">
+        <p class="motto-cn">仰以观于天文，俯以察于地理，是故知幽明之故。</p>
+        <p class="motto-en" data-i18n="hero_motto">Looking up to observe the patterns of heaven, looking down to examine the principles of earth — thus one knows the causes of darkness and light. — I Ching, Xici I</p>
+      </div>
       <div class="hero-links">
         <a class="btn btn-primary" href="#publications" data-i18n="hero_btn_pubs">Selected publications</a>
         <a class="btn btn-ghost" href="https://github.com/RaySpaniare" target="_blank" rel="noopener">GitHub ↗</a>
@@ -746,6 +753,7 @@ const ZH = {
   hero_lab: '中国科学院陆地水循环及地表过程重点实验室',
   hero_tagline: '什么时候该相信物理，什么时候该相信 AI？',
   hero_sub: '我构建的水文模型让过程机理方程与神经网络分工协作——各做其最擅长的事——并在成百上千个流域上检验，而不是只挑几个。我的目标是：模型不仅要准，还要物理上可解释，并诚实地标明它在哪里失效。',
+  hero_motto: '——《周易·系辞上》',
   hero_btn_pubs: '精选出版物',
   hero_btn_email: '邮件 ↗',
   stat1: '第一作者期刊论文（CEE · JH · Geospatial）',
