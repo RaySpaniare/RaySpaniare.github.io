@@ -88,6 +88,15 @@ a:hover{text-decoration:underline}
 #flowCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);
           mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
+.scene-dots{position:absolute;right:18px;bottom:14px;z-index:3;display:flex;gap:8px}
+.scene-dot{position:relative;width:24px;height:24px;border:none;
+  background:transparent;cursor:pointer;padding:0;opacity:.55;transition:opacity .3s}
+.scene-dot::before{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;
+  transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(140,210,245,.55)}
+.scene-dot:hover{opacity:1}
+.scene-dot.active{opacity:1}
+.scene-dot.active::before{background:#38e0c8;border-color:#38e0c8;box-shadow:0 0 8px rgba(56,224,200,.8)}
+.scene-dot:focus-visible{outline:2px solid #4cc3ff;outline-offset:3px}
 /* ---------- hero ---------- */
 .hero{position:relative;padding:88px clamp(20px,5vw,56px) 0;overflow:hidden}
 .hero-inner{max-width:960px;margin:0 auto;text-align:center;position:relative;z-index:2}
@@ -1130,7 +1139,9 @@ if (avatarFlip) {
 </script>
 
 <script>
-/* Storm flowfield: laminar -> converge -> cyclone -> dissipate, 18s loop */
+/* Two-scene hero background: storm cyclone -> atmospheric river.
+   18s per scene, particles reused, fields morph-blended across
+   scene boundaries. */
 (function(){
   var canvas=document.getElementById('flowCanvas');
   if(!canvas) return;
@@ -1139,12 +1150,21 @@ if (avatarFlip) {
   var mouse={x:-9999,y:-9999};
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var startT=performance.now(), timeOffset=0, frozen=null;
-  var PERIOD=18000;
+  var SCENE=18, PERIOD=SCENE*2*1000;
   var eye={x:0,y:0,r:140};
+  var dots=[];
+  var NAMES=['Storm cyclone','Atmospheric river'];
 
   function ss(a,b,x){ x=Math.min(1,Math.max(0,(x-a)/(b-a))); return x*x*(3-2*x); }
-  /* storm intensity 0..1 over the 18s cycle */
-  function intensity(t){ /* t in seconds */
+  function clamp01(x){ return Math.min(1,Math.max(0,x)); }
+  /* generic envelope: rise, peak hold, decay over 18s */
+  function env(t,rise0,rise1,hold1,decay1){
+    if(t<rise0) return 0;
+    if(t<rise1) return ss(rise0,rise1,t);
+    if(t<hold1) return 1;
+    return 1-ss(hold1,decay1,t);
+  }
+  function stormI(t){
     if(t<4) return 0;
     if(t<9) return 0.72*ss(4,9,t);
     if(t<11) return 0.72+0.28*ss(9,11,t);
@@ -1162,10 +1182,10 @@ if (avatarFlip) {
       eye.r=Math.max(105, ar.width*0.68);
     } else { eye.x=W/2; eye.y=H*0.32; eye.r=140; }
   }
+
   function spawn(p,anywhere){
     if(anywhere){ p.x=Math.random()*W; p.y=Math.random()*H; }
     else { p.x=-5; p.y=Math.random()*H; }
-    /* laminar order: snap y toward evenly spaced rows */
     var rowH=26, row=Math.round(p.y/rowH)*rowH;
     p.y=row+(Math.random()-0.5)*7;
     p.life=260+Math.random()*340; p.age=Math.random()*p.life*0.5;
@@ -1175,7 +1195,7 @@ if (avatarFlip) {
   }
   function resize(){
     var r=hero.getBoundingClientRect();
-    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    dpr=Math.min(window.devicePixelRatio||1,W<640?1:1.25);
     W=r.width; H=r.height;
     canvas.width=W*dpr; canvas.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -1184,77 +1204,180 @@ if (avatarFlip) {
     locateEye();
     ctx.clearRect(0,0,W,H);
   }
+
+  /* ---------- scene fields: return [vx,vy,alphaMul,white,activeFrac] ---------- */
+  function laminar(p){
+    var wave=Math.sin(p.x*0.004 + p.y*0.002)*0.35;
+    return [Math.cos(-0.06+wave*0.12)*1.05*p.speed,
+            Math.sin(-0.06+wave*0.12)*1.05*p.speed + wave*0.12];
+  }
+  function fieldStorm(p,t){
+    var I=stormI(t);
+    var growth=Math.max(0,stormI(Math.min(t+0.4,17.99))-I);
+    var lv=laminar(p);
+    var dx=p.x-eye.x, dy=p.y-eye.y, r=Math.sqrt(dx*dx+dy*dy)||1;
+    var Re=eye.r*1.9;
+    var prof=r<Re?(r/Re):Math.pow(Re/r,0.62);
+    var eyeCalm=ss(eye.r*0.72,eye.r*1.35,r);
+    var vt=7.2*prof*eyeCalm*p.speed;
+    var vr=-(growth*46+I*0.55)*eyeCalm*Math.min(1,r/(eye.r*3));
+    var ux=dx/r, uy=dy/r;
+    var vx=(1-I)*lv[0]+I*(-uy*vt+ux*vr);
+    var vy=(1-I)*lv[1]+I*(ux*vt+uy*vr);
+    var ring=1+1.3*I*Math.exp(-Math.pow((r-Re)/(eye.r*1.1),2));
+    var white=0.45*I*Math.exp(-Math.pow((r-Re)/(eye.r*0.9),2));
+    return [vx,vy,(1+1.7*I)*ring,white, I];
+  }
+  function fieldRiver(p,t){
+    var S=0.25+0.75*env(t,0,9,14,18); /* transport strength */
+    var ang=-0.44; /* -25 degrees */
+    var ca=Math.cos(ang), sa=Math.sin(ang);
+    var cx=W*0.5, cy=H*0.42 + Math.sin(t*0.35)*H*0.045; /* band sway */
+    var dx=p.x-cx, dy=p.y-cy;
+    var u=dx*ca+dy*sa;            /* along band */
+    var v=-dx*sa+dy*ca + Math.sin(u*0.0035+t*0.5)*26; /* across, wavy */
+    var bandW=Math.max(70,H*0.17);
+    var core=Math.exp(-(v*v)/(bandW*bandW));
+    var along=(0.55 + S*6.2*core)*p.speed;
+    var pull=-v*0.006*S*(0.4+core); /* convergence into band */
+    var lv=laminar(p);
+    var mix=0.25+0.75*core*S;
+    var vx=(1-mix)*lv[0]+mix*(ca*along - sa*pull*8);
+    var vy=(1-mix)*lv[1]+mix*(sa*along + ca*pull*8);
+    return [vx,vy,0.55+1.9*core*S,0.5*core*S*S,S];
+  }
+  var FIELDS=[fieldStorm,fieldRiver];
+
+  function respawn(p,scene,t){
+    if(scene===0 && stormI(t)>0.25){
+      var a=Math.random()*Math.PI*2, rr=eye.r*(2.2+Math.random()*3.4);
+      p.x=eye.x+Math.cos(a)*rr; p.y=eye.y+Math.sin(a)*rr;
+      if(p.x<0||p.x>W||p.y<0||p.y>H) spawn(p,true);
+    } else if(scene===1){
+      /* respawn upstream inside the band */
+      var ang=-0.44, ca=Math.cos(ang), sa=Math.sin(ang);
+      var u=-Math.max(W,H)*0.62, v=(Math.random()-0.5)*Math.max(70,H*0.17)*1.7;
+      p.x=W*0.5+ca*u-sa*v; p.y=H*0.42+sa*u+ca*v;
+      if(p.x<-10||p.x>W+10||p.y<-10||p.y>H+10) spawn(p,true);
+    } else spawn(p, scene!==0);
+    p.age=0; p.life=300+Math.random()*320;
+  }
+
+  var lastScene=-1;
   function step(){
-    var t=nowSec(), I=intensity(t);
-    var growth=Math.max(0,(intensity(Math.min(t+0.4,17.99))-I)); /* convergence pull */
-    /* longer trails as storm builds */
+    var t=nowSec();
+    var scene=Math.floor(t/SCENE)%2, lt=t-scene*SCENE;
+    /* morph blend into next scene over final 2.5s */
+    var blend=ss(15.5,18,lt), next=(scene+1)%2, ltNext=lt-15.5;
+    var fade=0.075;
+    /* longer trails at storm peak / river peak */
+    var peak = scene===0?stormI(lt):(scene===1?env(lt,0,9,14,18):0.4);
+    fade=0.075-0.05*peak*(1-blend);
     ctx.globalCompositeOperation='destination-out';
-    ctx.fillStyle='rgba(0,0,0,'+(0.075-0.05*I).toFixed(3)+')';
+    ctx.fillStyle='rgba(0,0,0,'+fade.toFixed(3)+')';
     ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='lighter';
     ctx.lineWidth=1;
-    var baseN = W<640 ? 300 : 520;
-    var activeN = Math.round(baseN + I*(particles.length-baseN));
-    var lamSpeed=1.05, vortMax=7.2;
-    for(var i=0;i<activeN;i++){
+
+    var baseN=W<640?300:520;
+    var buckets={};
+    var fA=FIELDS[scene], fB=FIELDS[next];
+    for(var i=0;i<particles.length;i++){
       var p=particles[i];
-      /* laminar field: near-parallel flow, gentle wave */
-      var wave=Math.sin(p.x*0.004 + p.y*0.002)*0.35;
-      var lvx=Math.cos(-0.06+wave*0.12)*lamSpeed*p.speed;
-      var lvy=Math.sin(-0.06+wave*0.12)*lamSpeed*p.speed + wave*0.12;
-      /* vortex field around the eye */
-      var dx=p.x-eye.x, dy=p.y-eye.y;
-      var r=Math.sqrt(dx*dx+dy*dy)||1;
-      var Re=eye.r*1.9; /* radius of max wind */
-      var prof = r<Re ? (r/Re) : Math.pow(Re/r,0.62);
-      var eyeCalm=ss(eye.r*0.72, eye.r*1.35, r); /* calm eye */
-      var vt=vortMax*prof*eyeCalm*p.speed;
-      var vr=-(growth*46 + I*0.55)*eyeCalm*Math.min(1,r/(eye.r*3)); /* inflow */
-      var ux=dx/r, uy=dy/r;
-      var vvx=(-uy*vt + ux*vr), vvy=(ux*vt + uy*vr);
-      var vx=(1-I)*lvx + I*vvx, vy=(1-I)*lvy + I*vvy;
-      /* mouse disturbance, suppressed during storm peak */
+      var A=fA(p,lt);
+      var vx=A[0],vy=A[1],aMul=A[2],white=A[3],act=A[4];
+      if(blend>0){
+        var B=fB(p,ltNext);
+        vx=vx*(1-blend)+B[0]*blend; vy=vy*(1-blend)+B[1]*blend;
+        aMul=aMul*(1-blend)+B[2]*blend; white=white*(1-blend)+B[3]*blend;
+        act=act*(1-blend)+B[4]*blend;
+      }
+      vx*=1.8; vy*=1.8; /* 30fps cap compensation */
+      var activeN=baseN+act*(particles.length-baseN);
+      if(i>activeN){ p.age++; continue; }
+      /* mouse disturbance, suppressed at intensity peaks */
       var boost=0, mdx=p.x-mouse.x, mdy=p.y-mouse.y, md2=mdx*mdx+mdy*mdy;
-      if(md2<25600 && I<0.6){ var md=Math.sqrt(md2)||1, f=(1-md/160)*(1-I);
+      if(md2<25600 && act<0.6){ var md=Math.sqrt(md2)||1, f=(1-md/160)*(1-act);
         vx+=(-mdy/md)*f*1.6; vy+=(mdx/md)*f*1.6; boost=f; }
       var nx=p.x+vx, ny=p.y+vy;
       var lifeFade=Math.sin(Math.PI*Math.min(p.age/p.life,1));
-      var ringBoost=1+1.3*I*Math.exp(-Math.pow((r-Re)/(eye.r*1.1),2));
-      var alpha=Math.min(0.85,(0.055+0.17*lifeFade)*(1+1.7*I)*ringBoost*(1+boost*1.4));
-      var cr=76+(56-76)*p.hue, cg=195+(224-195)*p.hue, cb=255+(200-255)*p.hue;
-      var white=0.45*I*Math.exp(-Math.pow((r-Re)/(eye.r*0.9),2));
-      cr+=(235-cr)*white; cg+=(255-cg)*white; cb+=(255-cb)*white;
-      ctx.strokeStyle='rgba('+Math.round(cr)+','+Math.round(cg)+','+Math.round(cb)+','+alpha.toFixed(3)+')';
-      ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(nx,ny); ctx.stroke();
+      var alpha=Math.min(0.85,(0.055+0.17*lifeFade)*aMul*(1+boost*1.4));
+      var bk=Math.min(9,Math.floor(alpha*12))*4+Math.min(3,Math.floor(p.hue*4))+(white>0.18?40:0);
+      (buckets[bk]||(buckets[bk]=[])).push(p.x,p.y,nx,ny);
       p.x=nx; p.y=ny; p.age++;
-      var out=p.x<-12||p.x>W+12||p.y<-12||p.y>H+12;
-      if(p.age>p.life||out||r<eye.r*0.55){
-        if(I>0.25){ /* respawn in outer annulus to feed the storm */
-          var a=Math.random()*Math.PI*2, rr=eye.r*(2.2+Math.random()*3.4);
-          p.x=eye.x+Math.cos(a)*rr; p.y=eye.y+Math.sin(a)*rr;
-          if(p.x<0||p.x>W||p.y<0||p.y>H) spawn(p,true);
-          p.age=0; p.life=300+Math.random()*320;
-        } else spawn(p,false);
-      }
+      var dxe=p.x-eye.x, dye=p.y-eye.y, re=Math.sqrt(dxe*dxe+dye*dye);
+      var out=p.x<-14||p.x>W+14||p.y<-14||p.y>H+14;
+      if(p.age>p.life||out||(scene===0&&re<eye.r*0.55)) respawn(p,scene,lt);
     }
-    return I;
+    for(var bk in buckets){
+      var seg=buckets[bk], bkn=+bk, wh=bkn>=40?0.35:0, al=(Math.floor((bkn%40)/4)+0.5)/12, hu=((bkn%4)+0.5)/4;
+      var cr=76+(56-76)*hu, cg=195+(224-195)*hu, cb=255+(200-255)*hu;
+      cr+=(235-cr)*wh; cg+=(255-cg)*wh; cb+=(255-cb)*wh;
+      ctx.strokeStyle='rgba('+Math.round(cr)+','+Math.round(cg)+','+Math.round(cb)+','+Math.min(0.85,al).toFixed(3)+')';
+      ctx.beginPath();
+      for(var q=0;q<seg.length;q+=4){ ctx.moveTo(seg[q],seg[q+1]); ctx.lineTo(seg[q+2],seg[q+3]); }
+      ctx.stroke();
+    }
+    if(scene!==lastScene){ lastScene=scene; updateDots(scene); }
+    return scene;
   }
-  function loop(){ if(!running) return; step(); raf=requestAnimationFrame(loop); }
+
+  /* ---------- scene indicator dots ---------- */
+  function buildDots(){
+    var box=document.createElement('div');
+    box.className='scene-dots'; box.setAttribute('role','group');
+    box.setAttribute('aria-label','Background scene');
+    NAMES.forEach(function(name,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className='scene-dot';
+      b.setAttribute('aria-label','Show background: '+name);
+      b.title=name;
+      b.addEventListener('click',function(){ gotoScene(i); });
+      box.appendChild(b); dots.push(b);
+    });
+    hero.appendChild(box);
+  }
+  function updateDots(scene){
+    dots.forEach(function(d,i){
+      d.classList.toggle('active',i===scene);
+      d.setAttribute('aria-pressed', i===scene?'true':'false');
+    });
+  }
+  function gotoScene(i){
+    frozen=null;
+    timeOffset=i*SCENE*1000-(performance.now()-startT);
+    ctx.clearRect(0,0,W,H);
+    lastScene=-1;
+    if(reduced){ frozen=i*SCENE+11; for(var k=0;k<300;k++) step(); frozen=null; }
+    else start();
+  }
+
+  var lastFrame=0;
+  function loop(ts){ if(!running) return; raf=requestAnimationFrame(loop); if(ts-lastFrame<33) return; lastFrame=ts; step(); }
   function start(){ if(running||reduced) return; running=true; raf=requestAnimationFrame(loop); }
   function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
 
+  buildDots();
   resize();
-  if(reduced){ frozen=2; for(var i=0;i<260;i++) step(); }
+  if(reduced){ frozen=12; for(var i=0;i<300;i++) step(); frozen=null; }
   else start();
 
-  var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){for(var i=0;i<260;i++)step();}},180);});
+  var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){frozen=12;for(var i=0;i<300;i++)step();frozen=null;}},180);});
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
   hero.addEventListener('pointermove',function(e){ var r=hero.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
   hero.addEventListener('pointerleave',function(){ mouse.x=-9999; mouse.y=-9999; });
   /* debug hooks for screenshots */
-  window.__stormSetTime=function(sec){ timeOffset=sec*1000-(performance.now()-startT); ctx.clearRect(0,0,W,H); };
-  window.__stormInfo=function(){ var t=nowSec(); return {t:t,intensity:intensity(t),particles:particles.length,eye:eye,W:W,H:H}; };
+  window.__sceneSet=function(scene,sec){
+    frozen=null;
+    timeOffset=(scene*SCENE+sec)*1000-(performance.now()-startT);
+    ctx.clearRect(0,0,W,H); lastScene=-1;
+  };
+  window.__sceneInfo=function(){ var t=nowSec();
+    return {t:t,scene:Math.floor(t/SCENE)%2,lt:t%SCENE,particles:particles.length,eye:eye,W:W,H:H}; };
+  window.__stormSetTime=function(sec){ window.__sceneSet(0,sec); };
+  window.__stormInfo=window.__sceneInfo;
 })();
 </script>
+
 </body>
 </html>
