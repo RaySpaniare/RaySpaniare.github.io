@@ -1140,7 +1140,7 @@ if (avatarFlip) {
 
 <script>
 /* Two-scene hero background: storm cyclone -> atmospheric river.
-   18s per scene, particles reused, fields morph-blended across
+   storm 45s + atmospheric river 15s, particles reused, fields morph-blended across
    scene boundaries. */
 (function(){
   var canvas=document.getElementById('flowCanvas');
@@ -1150,7 +1150,8 @@ if (avatarFlip) {
   var mouse={x:-9999,y:-9999};
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var startT=performance.now(), timeOffset=0, frozen=null;
-  var SCENE=18, PERIOD=SCENE*2*1000;
+  var DUR=[45,15], START=[0,45], PERIOD=(DUR[0]+DUR[1])*1000;
+  function sceneAt(t){ var s=(t<START[1])?0:1; return [s,(t-START[s])*18/DUR[s]]; }
   var eye={x:0,y:0,r:140};
   var dots=[];
   var NAMES=['Storm cyclone','Atmospheric river'];
@@ -1266,7 +1267,7 @@ if (avatarFlip) {
   var lastScene=-1;
   function step(k){ k=(k===undefined)?1:k;
     var t=nowSec();
-    var scene=Math.floor(t/SCENE)%2, lt=t-scene*SCENE;
+    var sc=sceneAt(t), scene=sc[0], lt=sc[1];
     /* morph blend into next scene over final 2.5s */
     var blend=ss(15.5,18,lt), next=(scene+1)%2, ltNext=lt-15.5;
     var fade=0.04;
@@ -1345,10 +1346,10 @@ if (avatarFlip) {
   }
   function gotoScene(i){
     frozen=null;
-    timeOffset=i*SCENE*1000-(performance.now()-startT);
+    timeOffset=START[i]*1000-(performance.now()-startT);
     ctx.clearRect(0,0,W,H);
     lastScene=-1;
-    if(reduced){ frozen=i*SCENE+11; for(var k=0;k<300;k++) step(); frozen=null; }
+    if(reduced){ frozen=START[i]+11*DUR[i]/18; for(var k=0;k<300;k++) step(); frozen=null; }
     else start();
   }
 
@@ -1370,10 +1371,10 @@ if (avatarFlip) {
 
   buildDots();
   resize();
-  if(reduced){ frozen=12; for(var i=0;i<300;i++) step(); frozen=null; }
+  if(reduced){ frozen=31; for(var i=0;i<300;i++) step(); frozen=null; }
   else start();
 
-  var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){frozen=12;for(var i=0;i<300;i++)step();frozen=null;}},180);});
+  var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){frozen=31;for(var i=0;i<300;i++)step();frozen=null;}},180);});
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); },{threshold:0.02}).observe(hero);
@@ -1383,11 +1384,11 @@ if (avatarFlip) {
   /* debug hooks for screenshots */
   window.__sceneSet=function(scene,sec){
     frozen=null;
-    timeOffset=(scene*SCENE+sec)*1000-(performance.now()-startT);
+    timeOffset=(START[scene]+sec*DUR[scene]/18)*1000-(performance.now()-startT);
     ctx.clearRect(0,0,W,H); lastScene=-1;
   };
   window.__sceneInfo=function(){ var t=nowSec();
-    return {t:t,scene:Math.floor(t/SCENE)%2,lt:t%SCENE,particles:particles.length,eye:eye,W:W,H:H}; };
+    var sc=sceneAt(t); return {t:t,scene:sc[0],lt:sc[1],particles:particles.length,eye:eye,W:W,H:H}; };
   window.__stormSetTime=function(sec){ window.__sceneSet(0,sec); };
   window.__stormInfo=window.__sceneInfo;
 })();
