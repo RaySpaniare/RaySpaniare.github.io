@@ -56,7 +56,7 @@ a:hover{text-decoration:underline}
   position:sticky;top:0;z-index:50;
   display:flex;justify-content:space-between;align-items:center;
   padding:14px clamp(20px,5vw,56px);
-  background:rgba(11,18,32,.82);backdrop-filter:blur(12px);
+  background:rgba(11,18,32,.86);backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
 }
 .brand{
@@ -1195,11 +1195,11 @@ if (avatarFlip) {
   }
   function resize(){
     var r=hero.getBoundingClientRect();
-    dpr=Math.min(window.devicePixelRatio||1,W<640?1:1.25);
+    dpr=1;
     W=r.width; H=r.height;
     canvas.width=W*dpr; canvas.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var maxN = W<640 ? 620 : 1150;
+    var maxN = W<640 ? 420 : 700;
     particles=[]; for(var i=0;i<maxN;i++) particles.push(spawn({},true));
     locateEye();
     ctx.clearRect(0,0,W,H);
@@ -1269,17 +1269,17 @@ if (avatarFlip) {
     var scene=Math.floor(t/SCENE)%2, lt=t-scene*SCENE;
     /* morph blend into next scene over final 2.5s */
     var blend=ss(15.5,18,lt), next=(scene+1)%2, ltNext=lt-15.5;
-    var fade=0.075;
+    var fade=0.04;
     /* longer trails at storm peak / river peak */
     var peak = scene===0?stormI(lt):(scene===1?env(lt,0,9,14,18):0.4);
-    fade=0.075-0.05*peak*(1-blend);
+    fade=0.04-0.027*peak*(1-blend);
     ctx.globalCompositeOperation='destination-out';
     ctx.fillStyle='rgba(0,0,0,'+fade.toFixed(3)+')';
     ctx.fillRect(0,0,W,H);
     ctx.globalCompositeOperation='lighter';
     ctx.lineWidth=1;
 
-    var baseN=W<640?300:520;
+    var baseN=W<640?230:380;
     var buckets={};
     var fA=FIELDS[scene], fB=FIELDS[next];
     for(var i=0;i<particles.length;i++){
@@ -1292,9 +1292,9 @@ if (avatarFlip) {
         aMul=aMul*(1-blend)+B[2]*blend; white=white*(1-blend)+B[3]*blend;
         act=act*(1-blend)+B[4]*blend;
       }
-      vx*=1.8; vy*=1.8; /* 30fps cap compensation */
+      vx*=0.9; vy*=0.9; /* 60fps step scale */
       var activeN=baseN+act*(particles.length-baseN);
-      if(i>activeN){ p.age++; continue; }
+      if(i>activeN){ p.age+=0.5; continue; }
       /* mouse disturbance, suppressed at intensity peaks */
       var boost=0, mdx=p.x-mouse.x, mdy=p.y-mouse.y, md2=mdx*mdx+mdy*mdy;
       if(md2<25600 && act<0.6){ var md=Math.sqrt(md2)||1, f=(1-md/160)*(1-act);
@@ -1304,7 +1304,7 @@ if (avatarFlip) {
       var alpha=Math.min(0.85,(0.055+0.17*lifeFade)*aMul*(1+boost*1.4));
       var bk=Math.min(9,Math.floor(alpha*12))*4+Math.min(3,Math.floor(p.hue*4))+(white>0.18?40:0);
       (buckets[bk]||(buckets[bk]=[])).push(p.x,p.y,nx,ny);
-      p.x=nx; p.y=ny; p.age++;
+      p.x=nx; p.y=ny; p.age+=0.5;
       var dxe=p.x-eye.x, dye=p.y-eye.y, re=Math.sqrt(dxe*dxe+dye*dye);
       var out=p.x<-14||p.x>W+14||p.y<-14||p.y>H+14;
       if(p.age>p.life||out||(scene===0&&re<eye.r*0.55)) respawn(p,scene,lt);
@@ -1353,7 +1353,7 @@ if (avatarFlip) {
   }
 
   var lastFrame=0;
-  function loop(ts){ if(!running) return; raf=requestAnimationFrame(loop); if(ts-lastFrame<33) return; lastFrame=ts; step(); }
+  function loop(ts){ if(!running) return; raf=requestAnimationFrame(loop); if(ts-lastFrame<16) return; lastFrame=ts; step(); }
   function start(){ if(running||reduced) return; running=true; raf=requestAnimationFrame(loop); }
   function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
 
@@ -1364,6 +1364,9 @@ if (avatarFlip) {
 
   var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){frozen=12;for(var i=0;i<300;i++)step();frozen=null;}},180);});
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); },{threshold:0.02}).observe(hero);
+  }
   hero.addEventListener('pointermove',function(e){ var r=hero.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
   hero.addEventListener('pointerleave',function(){ mouse.x=-9999; mouse.y=-9999; });
   /* debug hooks for screenshots */
