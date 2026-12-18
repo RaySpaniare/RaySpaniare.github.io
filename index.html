@@ -1264,7 +1264,7 @@ if (avatarFlip) {
   }
 
   var lastScene=-1;
-  function step(){
+  function step(k){ k=(k===undefined)?1:k;
     var t=nowSec();
     var scene=Math.floor(t/SCENE)%2, lt=t-scene*SCENE;
     /* morph blend into next scene over final 2.5s */
@@ -1272,7 +1272,7 @@ if (avatarFlip) {
     var fade=0.04;
     /* longer trails at storm peak / river peak */
     var peak = scene===0?stormI(lt):(scene===1?env(lt,0,9,14,18):0.4);
-    fade=0.04-0.027*peak*(1-blend);
+    fade=(0.04-0.027*peak*(1-blend))*k; if(fade>0.6)fade=0.6;
     ctx.globalCompositeOperation='destination-out';
     ctx.fillStyle='rgba(0,0,0,'+fade.toFixed(3)+')';
     ctx.fillRect(0,0,W,H);
@@ -1294,17 +1294,17 @@ if (avatarFlip) {
       }
       vx*=0.9; vy*=0.9; /* 60fps step scale */
       var activeN=baseN+act*(particles.length-baseN);
-      if(i>activeN){ p.age+=0.5; continue; }
+      if(i>activeN){ p.age+=0.5*k; continue; }
       /* mouse disturbance, suppressed at intensity peaks */
       var boost=0, mdx=p.x-mouse.x, mdy=p.y-mouse.y, md2=mdx*mdx+mdy*mdy;
       if(md2<25600 && act<0.6){ var md=Math.sqrt(md2)||1, f=(1-md/160)*(1-act);
         vx+=(-mdy/md)*f*1.6; vy+=(mdx/md)*f*1.6; boost=f; }
-      var nx=p.x+vx, ny=p.y+vy;
+      var nx=p.x+vx*k, ny=p.y+vy*k;
       var lifeFade=Math.sin(Math.PI*Math.min(p.age/p.life,1));
       var alpha=Math.min(0.85,(0.055+0.17*lifeFade)*aMul*(1+boost*1.4));
       var bk=Math.min(9,Math.floor(alpha*12))*4+Math.min(3,Math.floor(p.hue*4))+(white>0.18?40:0);
       (buckets[bk]||(buckets[bk]=[])).push(p.x,p.y,nx,ny);
-      p.x=nx; p.y=ny; p.age+=0.5;
+      p.x=nx; p.y=ny; p.age+=0.5*k;
       var dxe=p.x-eye.x, dye=p.y-eye.y, re=Math.sqrt(dxe*dxe+dye*dye);
       var out=p.x<-14||p.x>W+14||p.y<-14||p.y>H+14;
       if(p.age>p.life||out||(scene===0&&re<eye.r*0.55)) respawn(p,scene,lt);
@@ -1352,8 +1352,19 @@ if (avatarFlip) {
     else start();
   }
 
-  var lastFrame=0;
-  function loop(ts){ if(!running) return; raf=requestAnimationFrame(loop); if(ts-lastFrame<16) return; lastFrame=ts; step(); }
+  var lastFrame=0, emaDt=16.7, frameCount=0;
+  function loop(ts){
+    if(!running) return; raf=requestAnimationFrame(loop);
+    var dt=ts-lastFrame; lastFrame=ts;
+    if(dt<=0||dt>250) return;
+    emaDt=emaDt*0.95+dt*0.05;
+    if(++frameCount>=90){ frameCount=0;
+      /* adaptive quality: shed particles if the device cannot hold refresh rate */
+      if(emaDt>21 && particles.length>350) particles.length=Math.floor(particles.length*0.85);
+    }
+    var k=dt/16.667; if(k<0.25)k=0.25; if(k>3)k=3;
+    step(k);
+  }
   function start(){ if(running||reduced) return; running=true; raf=requestAnimationFrame(loop); }
   function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
 
