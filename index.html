@@ -348,6 +348,18 @@ a:hover{text-decoration:underline}
   -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);
   mask-image:radial-gradient(circle,#000 52%,transparent 71%);
 }
+.avatar-bagua{
+  position:absolute;left:50%;top:50%;width:320px;height:320px;
+  transform:translate(-50%,-50%);pointer-events:none;
+}
+.tri-emerge,.taiji-emerge{opacity:0;animation:baguaEmerge 1.6s ease forwards}
+.taiji-emerge{animation-delay:2.05s}
+@keyframes baguaEmerge{
+  0%{opacity:0;filter:blur(8px) brightness(1.6)}
+  55%{opacity:.75;filter:blur(3px) brightness(1.25)}
+  100%{opacity:1;filter:blur(0) drop-shadow(0 0 6px var(--glow,rgba(45,212,191,.4)))}
+}
+@media (prefers-reduced-motion: reduce){.tri-emerge,.taiji-emerge{animation:none;opacity:1}}
 .avatar-flip{
   position:relative;z-index:1;
   display:block;width:208px;height:208px;margin:0 auto;perspective:900px;cursor:pointer;
@@ -484,6 +496,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     <div class="hero-inner">
       <div class="avatar-wrap">
       <canvas id="avatarFlow" class="avatar-flow" aria-hidden="true"></canvas>
+      <svg class="avatar-bagua" viewBox="0 0 320 320" aria-hidden="true"><g class="taiji-emerge"><path d="M160,42 A118,118 0 0 1 160,278 A59,59 0 0 1 160,160 A59,59 0 0 0 160,42 Z" fill="rgba(56,150,255,.42)"/><path d="M160,42 A118,118 0 0 0 160,278 A59,59 0 0 0 160,160 A59,59 0 0 1 160,42 Z" fill="rgba(45,212,191,.42)"/><circle cx="160" cy="101" r="15" fill="rgba(45,212,191,.80)"/><circle cx="160" cy="219" r="15" fill="rgba(56,150,255,.80)"/><circle cx="160" cy="160" r="118" fill="none" stroke="rgba(120,225,210,.40)" stroke-width="1.5"/></g><g transform="rotate(0 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:1.0s" fill="rgba(45,212,191,.90)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g><g transform="rotate(90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:1.35s" fill="rgba(86,190,245,.58)"><rect x="-17" y="-11" width="34" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="34" height="5" rx="1.5"/></g></g><g transform="rotate(-90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:1.7s" fill="rgba(64,205,255,.98)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="34" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g></svg>
       <span class="avatar-flip" id="avatarFlip" role="button" tabindex="0" aria-label="Flip avatar">
         <span class="avatar-inner">
           <img class="avatar face front" src="img/avatar.svg" width="460" height="460" alt="Wenrui Yuan" decoding="async" fetchpriority="high">
@@ -1447,13 +1460,43 @@ if (avatarFlip) {
       if(p.age>p.life) spawn(p);
     }
   }
+  /* pointer ripples: expanding rings where the cursor touches the water */
+  var ripples=[], lastRipple=0, lastRX=-999, lastRY=-999;
+  var wrap=canvas.parentElement;
+  function addRipple(e,big){
+    if(reduced) return;
+    var r=wrap.getBoundingClientRect();
+    var x=e.clientX-r.left+96, y=e.clientY-r.top+96; /* canvas is 400px, wrap 208px, centered */
+    var now=performance.now();
+    if(!big && now-lastRipple<90 && Math.hypot(x-lastRX,y-lastRY)<26) return;
+    lastRipple=now; lastRX=x; lastRY=y;
+    ripples.push({x:x,y:y,r:big?6:3,a:big?0.55:0.4});
+    if(ripples.length>24) ripples.shift();
+    start();
+  }
+  wrap.addEventListener('pointermove',function(e){ addRipple(e,false); });
+  wrap.addEventListener('pointerdown',function(e){ addRipple(e,true); });
+  function drawRipples(k){
+    if(!ripples.length) return;
+    ctx.globalCompositeOperation='lighter';
+    for(var i=ripples.length-1;i>=0;i--){
+      var rp=ripples[i];
+      rp.r+=1.7*k; rp.a*=Math.pow(0.965,k);
+      if(rp.a<0.012||rp.r>210){ ripples.splice(i,1); continue; }
+      ctx.strokeStyle='rgba(150,235,255,'+rp.a.toFixed(3)+')';
+      ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.arc(rp.x,rp.y,rp.r,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle='rgba(120,225,210,'+(rp.a*0.55).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(rp.x,rp.y,rp.r*0.68,0,Math.PI*2); ctx.stroke();
+    }
+  }
   var running=false, raf=null, last=0;
   function loop(ts){
     if(!running) return; raf=requestAnimationFrame(loop);
     var dt=ts-last; last=ts;
     if(dt<=0||dt>250) return;
     var k=dt/16.667; if(k<0.25)k=0.25; if(k>3)k=3;
-    step(k);
+    step(k); drawRipples(k);
   }
   function start(){ if(running||reduced) return; running=true; last=performance.now(); raf=requestAnimationFrame(loop); }
   function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
