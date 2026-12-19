@@ -1150,7 +1150,7 @@ if (avatarFlip) {
   var mouse={x:-9999,y:-9999};
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var startT=performance.now(), timeOffset=0, frozen=null;
-  var DUR=[45,15], START=[0,45], PERIOD=(DUR[0]+DUR[1])*1000;
+  var DUR=[45,0], START=[0,45], PERIOD=DUR[0]*1000; /* storm only */
   function sceneAt(t){ var s=(t<START[1])?0:1; return [s,(t-START[s])*18/DUR[s]]; }
   var eye={x:0,y:0,r:140};
   var dots=[];
@@ -1269,7 +1269,7 @@ if (avatarFlip) {
     var t=nowSec();
     var sc=sceneAt(t), scene=sc[0], lt=sc[1];
     /* morph blend into next scene over final 2.5s */
-    var blend=ss(15.5,18,lt), next=(scene+1)%2, ltNext=lt-15.5;
+    var blend=0, next=scene, ltNext=0; /* no scene morph: single storm scene */
     var fade=0.04;
     /* longer trails at storm peak / river peak */
     var peak = scene===0?stormI(lt):(scene===1?env(lt,0,9,14,18):0.4);
@@ -1369,7 +1369,7 @@ if (avatarFlip) {
   function start(){ if(running||reduced) return; running=true; raf=requestAnimationFrame(loop); }
   function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
 
-  buildDots();
+  /* scene dots removed: single storm scene */
   resize();
   if(reduced){ frozen=31; for(var i=0;i<300;i++) step(); frozen=null; }
   else start();
