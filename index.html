@@ -347,18 +347,19 @@ a:hover{text-decoration:underline}
   transform:translate(-50%,-50%);pointer-events:none;
   -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);
   mask-image:radial-gradient(circle,#000 52%,transparent 71%);
-  animation:flowSettle 3s ease 3.6s forwards;
+  animation:flowSettle 4s ease 4s forwards;
 }
 .avatar-bagua{
   position:absolute;left:50%;top:50%;width:320px;height:320px;
   transform:translate(-50%,-50%);pointer-events:none;
 }
-.tri-emerge,.taiji-emerge{opacity:0;animation:baguaEmerge 2.6s ease forwards}
-.taiji-emerge{animation-delay:6.3s}
+.tri-emerge,.taiji-emerge{opacity:0;animation:baguaEmerge 4s ease-in-out forwards}
+.taiji-emerge{animation-delay:10.6s}
 @keyframes flowSettle{from{opacity:1}to{opacity:.55}}
 @keyframes baguaEmerge{
-  0%{opacity:0;filter:blur(8px) brightness(1.6)}
-  55%{opacity:.75;filter:blur(3px) brightness(1.25)}
+  0%{opacity:0;filter:blur(10px) brightness(1.7)}
+  40%{opacity:.32;filter:blur(6px) brightness(1.45)}
+  75%{opacity:.72;filter:blur(2.5px) brightness(1.2)}
   100%{opacity:1;filter:blur(0) drop-shadow(0 0 6px var(--glow,rgba(45,212,191,.4)))}
 }
 @media (prefers-reduced-motion: reduce){.tri-emerge,.taiji-emerge{animation:none;opacity:1}.avatar-flow{animation:none}}
@@ -498,7 +499,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     <div class="hero-inner">
       <div class="avatar-wrap">
       <canvas id="avatarFlow" class="avatar-flow" aria-hidden="true"></canvas>
-      <svg class="avatar-bagua" viewBox="0 0 320 320" aria-hidden="true"><g class="taiji-emerge"><path d="M160,42 A118,118 0 0 1 160,278 A59,59 0 0 1 160,160 A59,59 0 0 0 160,42 Z" fill="rgba(56,150,255,.42)"/><path d="M160,42 A118,118 0 0 0 160,278 A59,59 0 0 0 160,160 A59,59 0 0 1 160,42 Z" fill="rgba(45,212,191,.42)"/><circle cx="160" cy="101" r="15" fill="rgba(45,212,191,.80)"/><circle cx="160" cy="219" r="15" fill="rgba(56,150,255,.80)"/><circle cx="160" cy="160" r="118" fill="none" stroke="rgba(120,225,210,.40)" stroke-width="1.5"/></g><g transform="rotate(180 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:3.6s" fill="rgba(45,212,191,.90)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g><g transform="rotate(-90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:4.5s" fill="rgba(86,190,245,.58)"><rect x="-17" y="-11" width="34" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="34" height="5" rx="1.5"/></g></g><g transform="rotate(90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:5.4s" fill="rgba(64,205,255,.98)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="34" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g></svg>
+      <svg class="avatar-bagua" viewBox="0 0 320 320" aria-hidden="true"><g class="taiji-emerge"><path d="M160,42 A118,118 0 0 1 160,278 A59,59 0 0 1 160,160 A59,59 0 0 0 160,42 Z" fill="rgba(56,150,255,.42)"/><path d="M160,42 A118,118 0 0 0 160,278 A59,59 0 0 0 160,160 A59,59 0 0 1 160,42 Z" fill="rgba(45,212,191,.42)"/><circle cx="160" cy="101" r="15" fill="rgba(45,212,191,.80)"/><circle cx="160" cy="219" r="15" fill="rgba(56,150,255,.80)"/><circle cx="160" cy="160" r="118" fill="none" stroke="rgba(120,225,210,.40)" stroke-width="1.5"/></g><g transform="rotate(180 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:4.0s" fill="rgba(45,212,191,.90)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g><g transform="rotate(-90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:6.2s" fill="rgba(86,190,245,.58)"><rect x="-17" y="-11" width="34" height="5" rx="1.5"/><rect x="-17" y="-2" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-2" width="14.5" height="5" rx="1.5"/><rect x="-17" y="7" width="34" height="5" rx="1.5"/></g></g><g transform="rotate(90 160 160) translate(160 20)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:8.4s" fill="rgba(64,205,255,.98)"><rect x="-17" y="-11" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="-11" width="14.5" height="5" rx="1.5"/><rect x="-17" y="-2" width="34" height="5" rx="1.5"/><rect x="-17" y="7" width="14.5" height="5" rx="1.5"/><rect x="2.5" y="7" width="14.5" height="5" rx="1.5"/></g></g></svg>
       <span class="avatar-flip" id="avatarFlip" role="button" tabindex="0" aria-label="Flip avatar">
         <span class="avatar-inner">
           <img class="avatar face front" src="img/avatar.svg" width="460" height="460" alt="Wenrui Yuan" decoding="async" fetchpriority="high">
