@@ -341,7 +341,15 @@ a:hover{text-decoration:underline}
 .tag-link:hover{text-decoration:none;border-color:var(--accent-2)}
 [hidden]{display:none!important}
 .proj-tabs{margin-bottom:16px}
+.avatar-wrap{position:relative;width:208px;height:208px;margin:0 auto}
+.avatar-flow{
+  position:absolute;left:50%;top:50%;width:400px;height:400px;
+  transform:translate(-50%,-50%);pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+  mask-image:radial-gradient(circle,#000 52%,transparent 71%);
+}
 .avatar-flip{
+  position:relative;z-index:1;
   display:block;width:208px;height:208px;margin:0 auto;perspective:900px;cursor:pointer;
 }
 .avatar-inner{
@@ -474,12 +482,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   <section class="hero">
     <canvas id="flowCanvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
+      <div class="avatar-wrap">
+      <canvas id="avatarFlow" class="avatar-flow" aria-hidden="true"></canvas>
       <span class="avatar-flip" id="avatarFlip" role="button" tabindex="0" aria-label="Flip avatar">
         <span class="avatar-inner">
           <img class="avatar face front" src="img/avatar.svg" width="460" height="460" alt="Wenrui Yuan" decoding="async" fetchpriority="high">
           <img class="avatar face back" src="img/tom.svg" width="560" height="560" alt="Tom">
         </span>
       </span>
+      </div>
       <p class="eyebrow" data-i18n="hero_eyebrow">Institute of Geographic Sciences and Natural Resources Research · Chinese Academy of Sciences</p>
       <p class="hero-lab" data-i18n="hero_lab">CAS Key Laboratory of Land Water Cycle and Surface Processes</p>
       <h1>Wenrui Yuan <span class="cn">袁文锐</span></h1>
@@ -1394,5 +1405,67 @@ if (avatarFlip) {
 })();
 </script>
 
+
+<script>
+/* Avatar backdrop: cyclone particle swirl behind the avatar portrait. */
+(function(){
+  var canvas=document.getElementById('avatarFlow');
+  if(!canvas) return;
+  var ctx=canvas.getContext('2d');
+  var S=400, C=S/2;
+  canvas.width=S; canvas.height=S;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N=240, parts=[];
+  function spawn(p){
+    p.r=78+Math.pow(Math.random(),1.4)*112;      /* 78..190, denser near avatar rim */
+    p.a=Math.random()*Math.PI*2;
+    p.hue=Math.random();
+    p.life=240+Math.random()*360; p.age=Math.random()*p.life;
+    p.wob=Math.random()*Math.PI*2;
+    return p;
+  }
+  for(var i=0;i<N;i++) parts.push(spawn({}));
+  function step(k){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,'+Math.min(0.6,0.085*k).toFixed(3)+')';
+    ctx.fillRect(0,0,S,S);
+    ctx.globalCompositeOperation='lighter';
+    ctx.lineWidth=1.1;
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      var om=(26/p.r)*0.016*k;                    /* inner rings spin faster, cyclone-like */
+      var rNow=p.r+Math.sin(p.wob+p.age*0.01)*4;
+      var x0=C+Math.cos(p.a)*rNow, y0=C+Math.sin(p.a)*rNow;
+      p.a+=om; p.age+=k;
+      var x1=C+Math.cos(p.a)*rNow, y1=C+Math.sin(p.a)*rNow;
+      var fade=Math.sin(Math.PI*Math.min(p.age/p.life,1));
+      var edge=1-Math.max(0,(p.r-150)/45);         /* soften outer rim */
+      var alpha=0.5*fade*Math.max(0.15,edge);
+      var cr=Math.round(76+(56-76)*p.hue), cg=Math.round(195+(224-195)*p.hue), cb=Math.round(255+(200-255)*p.hue);
+      ctx.strokeStyle='rgba('+cr+','+cg+','+cb+','+alpha.toFixed(3)+')';
+      ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+      if(p.age>p.life) spawn(p);
+    }
+  }
+  var running=false, raf=null, last=0;
+  function loop(ts){
+    if(!running) return; raf=requestAnimationFrame(loop);
+    var dt=ts-last; last=ts;
+    if(dt<=0||dt>250) return;
+    var k=dt/16.667; if(k<0.25)k=0.25; if(k>3)k=3;
+    step(k);
+  }
+  function start(){ if(running||reduced) return; running=true; last=performance.now(); raf=requestAnimationFrame(loop); }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
+  if(reduced){ for(var j=0;j<220;j++) step(1); }
+  else{
+    start();
+    document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); },{threshold:0.02}).observe(canvas);
+    }
+  }
+})();
+</script>
 </body>
 </html>
