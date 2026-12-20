@@ -498,11 +498,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   <!-- ============ HERO ============ -->
   <section class="hero">
     <canvas id="flowCanvas" aria-hidden="true"></canvas>
+    <canvas id="orbitCanvas" aria-hidden="true" style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(92vw,560px);aspect-ratio:3/4;pointer-events:none;opacity:1;z-index:3;transition:opacity 2s"></canvas>
     <div class="hero-inner">
       <div class="avatar-wrap">
-      <canvas id="orbitCanvas" aria-hidden="true" style="position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(92vw,560px);aspect-ratio:3/4;pointer-events:none;opacity:0;transition:opacity 2s"></canvas>
       <canvas id="avatarFlow" class="avatar-flow" aria-hidden="true"></canvas>
-      <svg class="avatar-bagua" viewBox="0 0 440 440" aria-hidden="true"><g class="bagua-spin"><g transform="rotate(180 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:60s" fill="rgba(45,212,191,.62)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g><g transform="rotate(-90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:62.2s" fill="rgba(86,190,245,.42)"><rect x="-19" y="-12" width="38" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="38" height="5.5" rx="1.5"/></g></g><g transform="rotate(90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:64.4s" fill="rgba(64,205,255,.68)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="38" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g></g></svg>
+      <svg class="avatar-bagua" viewBox="0 0 440 440" aria-hidden="true"><g class="bagua-spin"><g transform="rotate(180 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:77s" fill="rgba(45,212,191,.62)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g><g transform="rotate(-90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:79.2s" fill="rgba(86,190,245,.42)"><rect x="-19" y="-12" width="38" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="38" height="5.5" rx="1.5"/></g></g><g transform="rotate(90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:81.4s" fill="rgba(64,205,255,.68)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="38" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g></g></svg>
       <span class="avatar-flip" id="avatarFlip" role="button" tabindex="0" aria-label="Flip avatar">
         <span class="avatar-inner">
           <img class="avatar face front" src="img/avatar.svg" width="460" height="460" alt="Wenrui Yuan" decoding="async" fetchpriority="high">
@@ -1543,7 +1543,7 @@ function redPos(tt){ // tt=0 at 7s, 均轮逆时针225deg/8s + 本轮转动
   return [CX+Math.cos(a)*230+Math.cos(ea)*26, CY+Math.sin(a)*230+Math.sin(ea)*26, a];
 }
 function scene1(t){
-  let g=x.createRadialGradient(CX,CY,80,CX,CY,620);g.addColorStop(0,'rgb(16,32,54)');g.addColorStop(1,'rgb(7,13,26)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let g=x.createRadialGradient(CX,CY,80,CX,CY,620);g.addColorStop(0,'rgb(16,32,54)');g.addColorStop(1,'rgb(7,13,26)');/* transparent bg */
   let zk=ease(clamp(t/3)), scale=lerp(3.0,1.08,zk);
   if(t>5)scale*=lerp(1,0.92,clamp((t-5)/0.5)); // 5-5.5 缩小一成
   x.save();x.translate(CX,CY);x.scale(scale,scale);
@@ -1573,7 +1573,7 @@ function scene1(t){
 }
 function scene2(t){
   let tt=Math.max(0,t-7);
-  x.fillStyle='rgb(6,8,18)';x.fillRect(0,0,W,H);
+  /* transparent bg */
   x.fillStyle='rgba(255,255,255,.28)';
   for(let gx=8;gx<W;gx+=16)for(let gy=8;gy<H;gy+=16)x.fillRect(gx,gy,1.3,1.3);
   let dissolve=t>14.5?Math.max(0,1-(t-14.5)/1.5):1;
@@ -1622,7 +1622,7 @@ function scene2(t){
       x.fillStyle=i%5?'rgba(255,255,255,'+(0.85-p*.75)+')':'rgba(220,38,38,'+(0.9-p*.8)+')';
       x.beginPath();x.arc(CX+Math.cos(a)*r,CY+Math.sin(a)*r,2,0,7);x.fill()}}
 }
-function draw(now){let t=((now-t0)/1000)%18;
+function draw(now){let t=(now-t0)/1000; if(t>17.5){cv.style.opacity=0;return}
   if(t<6.2){scene1(t)}
   else if(t<7.5){
     // 半调网点遮罩自上而下擦除: 上=场景2, 下=场景1, 网点颗粒带衔接
@@ -1633,12 +1633,12 @@ function draw(now){let t=((now-t0)/1000)%18;
     for(let row=0;row<14;row++){let py=wy-70+row*10, dens=1-row/14;
       for(let i=0;i<90;i++){if(((i*37+row*13)%100)/100>dens)continue;
         let px=(i*8.3+row*4)%W;
-        x.fillStyle='rgba(6,8,18,.9)';x.beginPath();
+        x.fillStyle='rgba(10,18,36,.9)';x.beginPath();
         x.arc(px,py,1+dens*2.6,0,7);x.fill()}}
   }
   else{scene2(t)}
   requestAnimationFrame(draw)}
-setTimeout(()=>{cv.style.opacity=.9;t0=performance.now();requestAnimationFrame(draw)},68000);
+t0=performance.now();requestAnimationFrame(draw);
 
 </script>
 </body>
