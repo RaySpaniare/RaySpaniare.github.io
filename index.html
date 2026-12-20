@@ -1623,6 +1623,7 @@ function scene2(t){
       x.beginPath();x.arc(CX+Math.cos(a)*r,CY+Math.sin(a)*r,2,0,7);x.fill()}}
 }
 function draw(now){let t=(now-t0)/1000; if(t>17.5){cv.style.opacity=0;return}
+  x.clearRect(0,0,W,H);
   if(t<6.2){scene1(t)}
   else if(t<7.5){
     // 半调网点遮罩自上而下擦除: 上=场景2, 下=场景1, 网点颗粒带衔接
