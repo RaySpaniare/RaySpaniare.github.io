@@ -500,6 +500,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     <canvas id="flowCanvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="avatar-wrap">
+      <canvas id="orbitCanvas" aria-hidden="true" style="position:absolute;left:50%;top:8px;transform:translateX(-50%);width:min(92vw,560px);aspect-ratio:3/4;pointer-events:none;opacity:0;transition:opacity 2s"></canvas>
       <canvas id="avatarFlow" class="avatar-flow" aria-hidden="true"></canvas>
       <svg class="avatar-bagua" viewBox="0 0 440 440" aria-hidden="true"><g class="bagua-spin"><g transform="rotate(180 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(45,212,191,.55);animation-delay:60s" fill="rgba(45,212,191,.62)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g><g transform="rotate(-90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(86,190,245,.35);animation-delay:62.2s" fill="rgba(86,190,245,.42)"><rect x="-19" y="-12" width="38" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="16" height="5.5" rx="1.5"/><rect x="3" y="-2" width="16" height="5.5" rx="1.5"/><rect x="-19" y="8" width="38" height="5.5" rx="1.5"/></g></g><g transform="rotate(90 220 220) translate(220 18)"><g class="tri-emerge" style="--glow:rgba(64,205,255,.65);animation-delay:64.4s" fill="rgba(64,205,255,.68)"><rect x="-19" y="-12" width="16" height="5.5" rx="1.5"/><rect x="3" y="-12" width="16" height="5.5" rx="1.5"/><rect x="-19" y="-2" width="38" height="5.5" rx="1.5"/><rect x="-19" y="8" width="16" height="5.5" rx="1.5"/><rect x="3" y="8" width="16" height="5.5" rx="1.5"/></g></g></g></svg>
       <span class="avatar-flip" id="avatarFlip" role="button" tabindex="0" aria-label="Flip avatar">
@@ -800,9 +801,20 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     </div>
   </section>
 
+  <!-- ============ LIVE WIND ============ -->
+  <section id="wind" class="section reveal">
+    <h2><span class="sec-no">07</span> <span data-i18n="sec_wind">Live Earth wind</span></h2>
+    <p data-i18n="wind_p">Real-time global surface wind (GFS), rendered by earth.nullschool.net. Drag to rotate, click anywhere to read the wind.</p>
+    <div style="border:1px solid rgba(125,211,252,.25);border-radius:16px;overflow:hidden;margin-top:18px">
+      <iframe title="Live Earth wind — earth.nullschool.net" loading="lazy" style="width:100%;height:min(72vh,640px);border:0;display:block;background:#060812"
+        src="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449"></iframe>
+    </div>
+    <p style="margin-top:10px;font-size:13px;opacity:.75">Wind visualization: <a href="https://earth.nullschool.net" target="_blank" rel="noopener">earth.nullschool.net</a> · Data: GFS / NCEP</p>
+  </section>
+
   <!-- ============ CONTACT ============ -->
   <section id="contact" class="section reveal">
-    <h2><span class="sec-no">07</span> <span data-i18n="sec_contact">Contact</span></h2>
+    <h2><span class="sec-no">08</span> <span data-i18n="sec_contact">Contact</span></h2>
     <div class="contact-grid">
       <div>
         <span class="contact-label" data-i18n="c_affil_label">Affiliation</span>
@@ -1516,6 +1528,118 @@ if (avatarFlip) {
     }
   }
 })();
+</script>
+<script>
+// Orbit animation (third hero animation, after particle storm + bagua)
+
+const cv=document.getElementById('orbitCanvas'),x=cv.getContext('2d');const W=720,H=960,CX=360,CY=540;cv.width=720;cv.height=960;
+let t0=performance.now();
+const lerp=(a,b,k)=>a+(b-a)*k, clamp=v=>Math.min(1,Math.max(0,v)), ease=k=>1-Math.pow(1-k,3);
+const rings=[46,92,138,184,230,276,322];
+const names=['Moon','Mercury','Venus','Sun','Mars','Jupiter','Saturn'];
+// 红点轨迹历史 (场景2)
+function redPos(tt){ // tt=0 at 7s, 均轮逆时针225deg/8s + 本轮转动
+  let a=-0.15+tt*(Math.PI*1.25/8), ea=Math.PI/2+tt*(Math.PI*2/8);
+  return [CX+Math.cos(a)*230+Math.cos(ea)*26, CY+Math.sin(a)*230+Math.sin(ea)*26, a];
+}
+function scene1(t){
+  let g=x.createRadialGradient(CX,CY,80,CX,CY,620);g.addColorStop(0,'rgb(16,32,54)');g.addColorStop(1,'rgb(7,13,26)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  let zk=ease(clamp(t/3)), scale=lerp(3.0,1.08,zk);
+  if(t>5)scale*=lerp(1,0.92,clamp((t-5)/0.5)); // 5-5.5 缩小一成
+  x.save();x.translate(CX,CY);x.scale(scale,scale);
+  x.strokeStyle='rgba(125,211,252,.25)';x.lineWidth=1;
+  x.beginPath();x.moveTo(-350,0);x.lineTo(350,0);x.moveTo(0,-350);x.lineTo(0,350);x.stroke();
+  rings.forEach((r,i)=>{
+    let ap=clamp((t-i*0.55)/0.8); if(ap<=0)return;
+    let rs=lerp(1.9,1,ease(ap));
+    x.save();x.scale(rs,rs);x.globalAlpha=lerp(.25,1,ap);
+    x.beginPath();x.strokeStyle='rgba(165,220,255,.8)';x.lineWidth=i==0?3:1.4;
+    x.arc(0,0,r,0,7);x.stroke();
+    // 天体: 5s前海报静止, 5s后内层先公转
+    let base=i*1.15+0.6, a=base+(t>5?(t-5)*(0.55-i*0.07):0);
+    let px=Math.cos(a)*r,py=Math.sin(a)*r;
+    x.beginPath();x.fillStyle=i==4?'#f87171':(i==3?'#facc15':'#e0f2fe');
+    x.arc(px,py,i==4?8:6,0,7);x.fill();
+    if(zk>.85){x.fillStyle='#bae6fd';x.font='15px sans-serif';x.textAlign='center';x.fillText(names[i],px,py-13)}
+    x.restore();
+  });
+  x.beginPath();x.fillStyle='#3a7bd5';x.arc(0,0,15,0,7);x.fill();
+  if(zk>.5){x.fillStyle='#bae6fd';x.font='18px sans-serif';x.textAlign='center';x.fillText('Earth',0,38)}
+  if(t>3){x.globalAlpha=clamp((t-3)/1.5);x.strokeStyle='rgba(220,38,38,.8)';x.lineWidth=2;
+    x.beginPath();x.arc(0,0,352,0,7);x.stroke();
+    x.fillStyle='#dc2626';x.font='15px sans-serif';x.textAlign='center';
+    for(let d=0;d<360;d+=30){let a=d*Math.PI/180;x.fillText(d+'°',Math.cos(a)*372,Math.sin(a)*372)}}
+  x.restore();
+}
+function scene2(t){
+  let tt=Math.max(0,t-7);
+  x.fillStyle='rgb(6,8,18)';x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.28)';
+  for(let gx=8;gx<W;gx+=16)for(let gy=8;gy<H;gy+=16)x.fillRect(gx,gy,1.3,1.3);
+  let dissolve=t>14.5?Math.max(0,1-(t-14.5)/1.5):1;
+  x.save();x.globalAlpha=dissolve;
+  // 点线同心环 (锁定镜头, 不推近)
+  [30,52,74,96,118,140,162,184,206,228,250,272,294,316,338].forEach(r=>{
+    x.beginPath();x.strokeStyle='rgba(210,225,255,.6)';x.lineWidth=1.3;x.setLineDash([2,5]);
+    x.arc(CX,CY,r,0,7);x.stroke();x.setLineDash([]);});
+  x.beginPath();x.fillStyle='#3a7bd5';x.arc(CX,CY,13,0,7);x.fill();
+  // 白点天体: 本轮圆心沿均轮 + 本轮内转动, 速度各异
+  const whites=[{r:276,sp:0.06,ph:0.8,er:34},{r:276,sp:0.22,ph:2.6,er:40},{r:138,sp:0.35,ph:4.2,er:28},{r:92,sp:0.5,ph:1.4,er:24}];
+  whites.forEach(w=>{
+    let a=w.ph+tt*w.sp, cxp=CX+Math.cos(a)*w.r*0.92, cyp=CY+Math.sin(a)*w.r*0.92;
+    x.beginPath();x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.1;x.arc(cxp,cyp,w.er,0,7);x.stroke();
+    let ea=tt*1.9+w.ph*3;
+    x.beginPath();x.fillStyle='#fff';x.arc(cxp+Math.cos(ea)*w.er,cyp+Math.sin(ea)*w.er,5,0,7);x.fill();});
+  // 太阳白芒: 移动最快, 7-14s 走约180deg
+  let sa=2.4+tt*(Math.PI/7), sx=CX+Math.cos(sa)*184*0.92, sy=CY+Math.sin(sa)*184*0.92;
+  x.strokeStyle='#fff';x.lineWidth=2;
+  for(let j=0;j<8;j++){let aa=j*Math.PI/4+tt*.3;x.beginPath();
+    x.moveTo(sx+Math.cos(aa)*6,sy+Math.sin(aa)*6);x.lineTo(sx+Math.cos(aa)*14,sy+Math.sin(aa)*14);x.stroke()}
+  x.beginPath();x.fillStyle='#fff';x.arc(sx,sy,5,0,7);x.fill();
+  // 红点轨迹: 头部实时续画, 尾端固定, 本轮叠加打结
+  if(tt>0){x.beginPath();x.strokeStyle='rgba(220,38,38,.92)';x.lineWidth=2.5;
+    for(let s=0;s<=tt;s+=0.05){let p=redPos(s);let px=CX+(p[0]-CX)*0.92,py=CY+(p[1]-CY)*0.92;
+      s==0?x.moveTo(px,py):x.lineTo(px,py)}
+    x.stroke();}
+  let rp=redPos(tt), rpx=CX+(rp[0]-CX)*0.92, rpy=CY+(rp[1]-CY)*0.92;
+  // 红点本轮圆
+  let ca=-0.15+tt*(Math.PI*1.25/8);
+  x.beginPath();x.strokeStyle='rgba(255,255,255,.65)';x.lineWidth=1.2;
+  x.arc(CX+Math.cos(ca)*230*0.92,CY+Math.sin(ca)*230*0.92,52,0,7);x.stroke();
+  x.beginPath();x.fillStyle='#dc2626';x.arc(rpx,rpy,t>11.5&&t<14?11:8,0,7);x.fill();
+  // 角度数字 11.5-14s 出现递增后淡出
+  if(t>11.5&&t<14.5){x.globalAlpha=dissolve*clamp((t-11.5)/.5)*clamp((14.5-t)/.5);
+    x.fillStyle='#f87171';x.font='21px sans-serif';x.textAlign='left';
+    x.fillText((95+(t-11.5)*28).toFixed(1)+'°',rpx-110,rpy-70);
+    x.beginPath();x.fillStyle='#dc2626';x.arc(rpx-18,rpy-78,6,0,7);x.fill();
+    x.strokeStyle='rgba(255,255,255,.5)';x.setLineDash([2,6]);x.beginPath();
+    x.moveTo(rpx-18,rpy-78);x.lineTo(CX,CY);x.stroke();x.setLineDash([]);
+    x.globalAlpha=dissolve}
+  x.restore();
+  // 粒子溶解
+  if(t>14.5){let p=clamp((t-14.5)/1.8);
+    for(let i=0;i<460;i++){let a=(i*2.399)%(Math.PI*2),r=(40+((i*53)%310))*(1+p*.45);
+      x.fillStyle=i%5?'rgba(255,255,255,'+(0.85-p*.75)+')':'rgba(220,38,38,'+(0.9-p*.8)+')';
+      x.beginPath();x.arc(CX+Math.cos(a)*r,CY+Math.sin(a)*r,2,0,7);x.fill()}}
+}
+function draw(now){let t=((now-t0)/1000)%18;
+  if(t<6.2){scene1(t)}
+  else if(t<7.5){
+    // 半调网点遮罩自上而下擦除: 上=场景2, 下=场景1, 网点颗粒带衔接
+    scene2(t);
+    let wipe=clamp((t-6.2)/1.3), wy=H*wipe;
+    x.save();x.beginPath();x.rect(0,wy,W,H-wy);x.clip();scene1(t);x.restore();
+    // 网点渐变带: 上密下疏
+    for(let row=0;row<14;row++){let py=wy-70+row*10, dens=1-row/14;
+      for(let i=0;i<90;i++){if(((i*37+row*13)%100)/100>dens)continue;
+        let px=(i*8.3+row*4)%W;
+        x.fillStyle='rgba(6,8,18,.9)';x.beginPath();
+        x.arc(px,py,1+dens*2.6,0,7);x.fill()}}
+  }
+  else{scene2(t)}
+  requestAnimationFrame(draw)}
+setTimeout(()=>{cv.style.opacity=.9;t0=performance.now();requestAnimationFrame(draw)},68000);
+
 </script>
 </body>
 </html>
