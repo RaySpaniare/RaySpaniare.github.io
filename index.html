@@ -307,16 +307,38 @@ a:hover{text-decoration:underline}
 .pub-media{margin-top:16px}
 .pub-fig-frame{
   position:relative;border-radius:12px;overflow:hidden;
-  background:#f8fafc;border:1px solid rgba(148,180,255,.24);
+  background:rgba(7,13,28,.72);border:1px solid rgba(148,180,255,.2);
   aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
-  padding:6px;cursor:zoom-in;
-  box-shadow:0 8px 22px rgba(0,0,0,.28);
+  padding:8px;cursor:zoom-in;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 22px rgba(0,0,0,.3);
 }
 .pub-fig-frame img{
-  width:100%;height:100%;object-fit:contain;display:block;border-radius:8px;
+  width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;
+  background:#fff;display:block;border-radius:8px;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
   transition:transform .35s var(--ease-out);
 }
 .pub-fig-frame:hover img{transform:scale(1.018)}
+.pub-split{
+  display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;align-items:start;margin-top:16px;flex:1;
+}
+.pub-split-body{display:flex;flex-direction:column;height:100%}
+.pub-split-body .pub-abs{margin-top:0}
+.pub-split .pub-media{margin-top:0;width:100%}
+.pub-split .pub-fig-frame{
+  aspect-ratio:auto;padding:0;background:transparent;border:1px solid rgba(148,180,255,.28);
+  box-shadow:0 12px 28px rgba(0,0,0,.42);
+}
+.pub-split .pub-fig-frame img{
+  width:100%;height:auto;max-height:none;border-radius:11px;box-shadow:none;
+}
+.pub-fig-sub{
+  margin-top:8px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.02em;
+}
+@media(max-width:680px){
+  .pub-split{grid-template-columns:1fr;gap:16px}
+  .pub-split .pub-media{max-width:340px;margin:0 auto}
+}
 .pub-fig-pill{
   position:absolute;right:10px;bottom:10px;
   background:rgba(11,18,32,.84);border:1px solid rgba(255,255,255,.16);
@@ -706,12 +728,14 @@ footer{
 .pm-gallery{margin-top:18px}
 .pm-stage{
   position:relative;border-radius:14px;overflow:hidden;
-  background:#f8fafc;border:1px solid rgba(148,180,255,.26);
-  padding:10px;display:flex;align-items:center;justify-content:center;
+  background:rgba(7,13,28,.78);border:1px solid rgba(148,180,255,.22);
+  padding:14px;display:flex;align-items:center;justify-content:center;
   min-height:220px;cursor:zoom-in;
 }
 .pm-stage img{
-  width:100%;max-height:min(46vh,430px);object-fit:contain;display:block;border-radius:8px;
+  width:auto;height:auto;max-width:100%;max-height:min(52vh,480px);object-fit:contain;
+  background:#fff;display:block;border-radius:9px;
+  box-shadow:0 12px 32px rgba(0,0,0,.48);
 }
 .pm-arrow{
   position:absolute;top:50%;transform:translateY(-50%);z-index:2;
@@ -1083,20 +1107,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
       <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
       <a href="https://doi.org/10.1016/j.jhydrol.2026.136417" target="_blank" rel="noopener">doi:10.1016/j.jhydrol.2026.136417</a> <button type="button" class="copy-btn" data-copy="10.1016/j.jhydrol.2026.136417" data-i18n="copy_doi2">Copy DOI</button></p>
-      <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
-      spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
-      from data while the governing structure stays physical — the framework behind the
-      open-source HPA-UDE project.</p>
-      <div class="pub-media" data-pub-media="1">
-        <div class="pub-fig-frame" data-open-pub="1" data-fig-idx="0">
-          <img src="img/pub-jh-arch.jpg" width="1583" height="2000" alt="HPA-UDE hybrid physics-AI architecture" loading="lazy" decoding="async">
-          <span class="pub-fig-pill" data-i18n="pub2_figs_pill">Framework figure · Click to view</span>
+      <div class="pub-split">
+        <div class="pub-split-body">
+          <p class="pub-abs" data-i18n="pub2_abs">A hybrid physics–AI universal differential equation (UDE) framework for
+          spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
+          from data while the governing structure stays physical — the framework behind the
+          open-source HPA-UDE project.</p>
+          <p class="pub-links">
+            <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
+            <button type="button" class="pub-detail-btn" data-open-pub="1" data-i18n="pub_details">Details &amp; BibTeX</button>
+          </p>
+        </div>
+        <div class="pub-media" data-pub-media="1">
+          <div class="pub-fig-frame" data-open-pub="1" data-fig-idx="0">
+            <img src="img/pub-jh-arch.jpg" width="1583" height="2000" alt="HPA-UDE hybrid physics-AI architecture" loading="lazy" decoding="async">
+          </div>
+          <p class="pub-fig-sub" data-i18n="pub2_figs_pill">Framework figure · Click to view</p>
         </div>
       </div>
-      <p class="pub-links">
-        <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
-        <button type="button" class="pub-detail-btn" data-open-pub="1" data-i18n="pub_details">Details &amp; BibTeX</button>
-      </p>
     </article>
 <article class="pub" data-pub-idx="2">
       <h3>Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction</h3>
