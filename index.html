@@ -303,6 +303,38 @@ a:hover{text-decoration:underline}
   cursor:pointer;font-family:var(--sans);transition:background-color .16s,border-color .16s,color .16s;
 }
 .pub-detail-btn:hover{background:rgba(76,195,255,.22);border-color:var(--accent);color:#fff}
+/* ---------- publication card embedded figures ---------- */
+.pub-media{margin-top:16px}
+.pub-fig-frame{
+  position:relative;border-radius:12px;overflow:hidden;
+  background:#f8fafc;border:1px solid rgba(148,180,255,.24);
+  aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  padding:6px;cursor:zoom-in;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.pub-fig-frame img{
+  width:100%;height:100%;object-fit:contain;display:block;border-radius:8px;
+  transition:transform .35s var(--ease-out);
+}
+.pub-fig-frame:hover img{transform:scale(1.018)}
+.pub-fig-pill{
+  position:absolute;right:10px;bottom:10px;
+  background:rgba(11,18,32,.84);border:1px solid rgba(255,255,255,.16);
+  color:#e8eefc;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;
+  pointer-events:none;
+}
+.pub-thumbs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px;
+}
+.pub-thumb-btn{
+  position:relative;padding:3px;border-radius:8px;background:#f8fafc;
+  border:2px solid rgba(148,180,255,.22);cursor:pointer;overflow:hidden;
+  aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+  opacity:.72;transition:opacity .18s,border-color .18s,transform .18s;
+}
+.pub-thumb-btn img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block}
+.pub-thumb-btn:hover{opacity:1;border-color:rgba(76,195,255,.65);transform:translateY(-1px)}
+.pub-thumb-btn.active{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(76,195,255,.24)}
 .pub-badge{
   display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   color:#06263b;background:linear-gradient(120deg,var(--accent),var(--accent-2));
@@ -399,7 +431,7 @@ a:hover{text-decoration:underline}
 }
 .fig-card figcaption{color:var(--muted);font-size:13.5px;margin-top:12px;line-height:1.55}
 #lightbox{
-  position:fixed;inset:0;z-index:200;background:rgba(5,9,18,.94);
+  position:fixed;inset:0;z-index:260;background:rgba(5,9,18,.95);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:12px;padding:64px 24px 24px;cursor:zoom-out;
 }
@@ -649,10 +681,10 @@ footer{
 }
 .modal-backdrop[hidden]{display:none}
 .modal-card{
-  position:relative;width:min(760px,94vw);max-height:86vh;overflow-y:auto;
+  position:relative;width:min(900px,94vw);max-height:90vh;overflow-y:auto;
   background:linear-gradient(180deg,rgba(20,33,62,.98),rgba(11,18,34,.99));
   border:1px solid rgba(148,180,255,.24);border-top-color:rgba(255,255,255,.28);
-  border-radius:20px;padding:34px clamp(22px,4vw,38px);
+  border-radius:20px;padding:32px clamp(20px,3.8vw,38px);
   box-shadow:0 28px 80px rgba(0,0,0,.65);
   animation:modalIn .24s var(--ease-out);
 }
@@ -670,7 +702,50 @@ footer{
 .modal-card h3{font-family:var(--serif);font-size:clamp(20px,2.5vw,25px);line-height:1.35;padding-right:44px}
 .modal-meta{margin-top:10px;font-size:15px;color:var(--text)}
 .modal-venue{margin-top:4px;font-size:14.5px;color:var(--muted)}
-.modal-abs{margin-top:18px;font-size:15.5px;line-height:1.82;color:rgba(232,238,252,.84)}
+.modal-abs{margin-top:16px;font-size:15.5px;line-height:1.82;color:rgba(232,238,252,.84)}
+.pm-gallery{margin-top:18px}
+.pm-stage{
+  position:relative;border-radius:14px;overflow:hidden;
+  background:#f8fafc;border:1px solid rgba(148,180,255,.26);
+  padding:10px;display:flex;align-items:center;justify-content:center;
+  min-height:220px;cursor:zoom-in;
+}
+.pm-stage img{
+  width:100%;max-height:min(46vh,430px);object-fit:contain;display:block;border-radius:8px;
+}
+.pm-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(11,18,32,.82);color:#e8eefc;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:border-color .18s,background-color .18s,color .18s;
+}
+.pm-arrow:hover{border-color:var(--accent);background:rgba(15,28,58,.95);color:var(--accent)}
+.pm-prev{left:12px}
+.pm-next{right:12px}
+.pm-badge{
+  position:absolute;left:12px;top:12px;
+  background:rgba(11,18,32,.84);border:1px solid rgba(255,255,255,.16);
+  color:#e8eefc;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;
+  font-variant-numeric:tabular-nums;pointer-events:none;
+}
+.pm-zoom-tip{
+  position:absolute;right:12px;bottom:12px;
+  background:rgba(11,18,32,.82);border:1px solid rgba(255,255,255,.16);
+  color:#d9e7ff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;
+  pointer-events:none;
+}
+.pm-cap{margin-top:10px;font-size:13.5px;line-height:1.62;color:var(--muted)}
+.pm-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.pm-thumb{
+  padding:4px;border-radius:10px;background:#f8fafc;
+  border:2px solid rgba(148,180,255,.2);cursor:pointer;overflow:hidden;
+  display:flex;flex-direction:column;gap:4px;text-align:left;
+  opacity:.72;transition:opacity .18s,border-color .18s,transform .18s;
+}
+.pm-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+.pm-thumb:hover{opacity:1;border-color:rgba(76,195,255,.65);transform:translateY(-1px)}
+.pm-thumb.active{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(76,195,255,.26)}
 .modal-actions{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .modal-bib{
   margin-top:14px;padding:14px 16px;border-radius:12px;
@@ -681,7 +756,7 @@ footer{
 
 /* ---------- lightbox gallery nav ---------- */
 .lb-nav{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:205;
+  position:absolute;top:50%;transform:translateY(-50%);z-index:265;
   width:46px;height:46px;border-radius:50%;
   border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.32);
   background:rgba(15,24,48,.82);color:var(--text);
@@ -985,6 +1060,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       period — and the learned gates are physically interpretable: runoff experts activate during
       storms, seasonal cycles track snowmelt and evapotranspiration, and spatial transitions follow
       Köppen–Geiger climate zones.</p>
+      <div class="pub-media" data-pub-media="0">
+        <div class="pub-fig-frame" data-open-pub="0" data-fig-idx="0">
+          <img src="img/pub-cee-arch.jpg" width="2000" height="1125" alt="HydroMoE model architecture" loading="lazy" decoding="async">
+          <span class="pub-fig-pill" data-i18n="pub1_figs_pill">4 figures · Click to browse</span>
+        </div>
+        <div class="pub-thumbs" role="group" aria-label="HydroMoE figures">
+          <button type="button" class="pub-thumb-btn active" data-thumb-pub="0" data-thumb-idx="0" aria-label="HydroMoE architecture"><img src="img/pub-cee-arch.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button type="button" class="pub-thumb-btn" data-thumb-pub="0" data-thumb-idx="1" aria-label="550-basin NSE and KGE benchmark"><img src="img/pub-cee-benchmark.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button type="button" class="pub-thumb-btn" data-thumb-pub="0" data-thumb-idx="2" aria-label="Climate-zone performance"><img src="img/pub-cee-climate.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button type="button" class="pub-thumb-btn" data-thumb-pub="0" data-thumb-idx="3" aria-label="Flood and drought gate dynamics"><img src="img/pub-cee-events.jpg" alt="" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener" data-i18n="link_code">Code ↗</a>
         <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener" data-i18n="link_behind">Behind the paper ↗</a>
@@ -1000,6 +1087,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       spatio-temporal soil moisture dynamics, letting macroscopic hydraulic behaviours emerge
       from data while the governing structure stays physical — the framework behind the
       open-source HPA-UDE project.</p>
+      <div class="pub-media" data-pub-media="1">
+        <div class="pub-fig-frame" data-open-pub="1" data-fig-idx="0">
+          <img src="img/pub-jh-arch.jpg" width="1583" height="2000" alt="HPA-UDE hybrid physics-AI architecture" loading="lazy" decoding="async">
+          <span class="pub-fig-pill" data-i18n="pub2_figs_pill">Framework figure · Click to view</span>
+        </div>
+      </div>
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
         <button type="button" class="pub-detail-btn" data-open-pub="1" data-i18n="pub_details">Details &amp; BibTeX</button>
@@ -1233,6 +1326,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     <h3 id="pubModalTitle"></h3>
     <p id="pubModalAuthors" class="modal-meta"></p>
     <p id="pubModalVenue" class="modal-venue"></p>
+    <div id="pubModalGallery" class="pm-gallery" hidden>
+      <div id="pmStage" class="pm-stage" role="button" tabindex="0" aria-label="Zoom figure">
+        <span id="pmBadge" class="pm-badge" hidden>1 / 4</span>
+        <button type="button" id="pmPrev" class="pm-arrow pm-prev" aria-label="Previous figure" hidden><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <img id="pmImg" alt="Publication figure" decoding="async">
+        <button type="button" id="pmNext" class="pm-arrow pm-next" aria-label="Next figure" hidden><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <span id="pmZoomTip" class="pm-zoom-tip" data-i18n="pm_zoom_tip">Click to zoom</span>
+      </div>
+      <p id="pmCap" class="pm-cap"></p>
+      <div id="pmThumbs" class="pm-thumbs" hidden></div>
+    </div>
     <p id="pubModalAbs" class="modal-abs"></p>
     <div id="pubModalActions" class="modal-actions"></div>
     <pre id="pubModalBib" class="modal-bib" hidden></pre>
@@ -1417,6 +1521,9 @@ const ZH = {
   c_collab: '欢迎交流混合水文建模、大样本基准，以及物理–AI 模型在哪里失效。联系我最快的方式是邮件。',
   rail_top: '顶部',
   pub_details: '详情与引用',
+  pub1_figs_pill: '4 幅主图 · 点击浏览',
+  pub2_figs_pill: '架构主图 · 点击放大',
+  pm_zoom_tip: '点击大图全屏放大',
   dock_email: '发送邮件',
   dock_copy: '复制邮箱',
   dock_top: '返回顶部',
@@ -1526,7 +1633,7 @@ if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
-// ---------- publication detail modal + BibTeX ----------
+// ---------- publication detail modal + figure gallery + BibTeX ----------
 const PUB_DATA = [
   {
     badgeKey: 'pub1_badge',
@@ -1535,6 +1642,28 @@ const PUB_DATA = [
     venue: 'Communications Earth & Environment 7 (2026)',
     doi: '10.1038/s43247-026-03799-z',
     absKey: 'pub1_abs',
+    figures: [
+      {
+        src: 'img/pub-cee-arch.jpg',
+        capEn: 'HydroMoE architecture: Transformer temporal encoder, four subprocess Mixture-of-Experts gating blocks (Snow, ET, Runoff, Drainage), convex flow mixer, and regime-gated residual experts.',
+        capZh: 'HydroMoE 模型架构：Transformer 时序编码器、四个水文子过程混合专家门控模块（积雪、蒸散发、径流、排水）、凸组合混合器及流态门控残差专家。'
+      },
+      {
+        src: 'img/pub-cee-benchmark.jpg',
+        capEn: 'Model benchmark across 550 CAMELS-US basins (NSE and KGE): HydroMoE achieves median NSE 0.663 and KGE 0.638, outperforming standalone PBM and single-subprocess hybrid variants.',
+        capZh: '550 个 CAMELS-US 流域的 NSE 与 KGE 综合对比：HydroMoE 中位 NSE 达 0.663、KGE 达 0.638，显著优于纯过程模型（PBM）及单子过程混合变体。'
+      },
+      {
+        src: 'img/pub-cee-climate.jpg',
+        capEn: 'Spatial distribution and Köppen–Geiger climate-zone breakdown of HydroMoE performance (NSE and RMSE) across 550 US basins.',
+        capZh: 'HydroMoE 在全美 550 个流域的 NSE 与 RMSE 空间分布及 Köppen–Geiger 气候分区表现统计。'
+      },
+      {
+        src: 'img/pub-cee-events.jpg',
+        capEn: 'Representative stations and dynamic gate trajectories during flood (2014-04-15) and drought (2010-12-14) events at station 04124000 (HydroMoE NSE = 0.817 vs. PBM NSE = −2.262).',
+        capZh: '典型站点分布与 04124000 站洪旱事件（2014-04-15 洪水、2010-12-14 干旱）期间各子过程动态门控权重演变（HydroMoE NSE = 0.817，PBM NSE = −2.262）。'
+      }
+    ],
     links: [
       { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1038/s43247-026-03799-z' },
       { labelEn: 'Code', labelZh: '开源代码', href: 'https://github.com/RaySpaniare/HydroMoE' },
@@ -1549,6 +1678,13 @@ const PUB_DATA = [
     venue: 'Journal of Hydrology 680 (2026)',
     doi: '10.1016/j.jhydrol.2026.136417',
     absKey: 'pub2_abs',
+    figures: [
+      {
+        src: 'img/pub-jh-arch.jpg',
+        capEn: 'HPA-UDE framework: (a) GeoHyperNet encoding spatial, soil, terrain, and cluster priors; (b) FilmFluxNN combining Mamba backbone and FiLM modulation; (c) water-balance Neural ODE solver.',
+        capZh: 'HPA-UDE 混合架构：(a) GeoHyperNet 编码空间、土壤、地形与分区先验；(b) FilmFluxNN 融合 Mamba 主干与 FiLM 调制；(c) 水量平衡神经常微分方程（Neural ODE）物理积分求解。'
+      }
+    ],
     links: [
       { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1016/j.jhydrol.2026.136417' },
       { labelEn: 'Code', labelZh: '开源代码', href: 'https://github.com/RaySpaniare/HPA-UDE' }
@@ -1562,6 +1698,7 @@ const PUB_DATA = [
     venue: 'Geo-Spatial Information Science (2025)',
     doi: '10.1080/10095020.2025.2598526',
     absKey: 'pub3_abs',
+    figures: [],
     links: [
       { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1080/10095020.2025.2598526' }
     ],
@@ -1574,14 +1711,41 @@ if (pubModal) {
   const mTitle = document.getElementById('pubModalTitle');
   const mAuthors = document.getElementById('pubModalAuthors');
   const mVenue = document.getElementById('pubModalVenue');
+  const mGallery = document.getElementById('pubModalGallery');
+  const pmStage = document.getElementById('pmStage');
+  const pmImg = document.getElementById('pmImg');
+  const pmBadge = document.getElementById('pmBadge');
+  const pmPrev = document.getElementById('pmPrev');
+  const pmNext = document.getElementById('pmNext');
+  const pmCap = document.getElementById('pmCap');
+  const pmThumbs = document.getElementById('pmThumbs');
   const mAbs = document.getElementById('pubModalAbs');
   const mActions = document.getElementById('pubModalActions');
   const mBib = document.getElementById('pubModalBib');
   const mClose = document.getElementById('pubModalClose');
-  let pubLastFocus = null;
-  const openPubModal = (idx) => {
+  let pubLastFocus = null, curPub = null, curFigIdx = 0;
+
+  const renderModalFigure = (fi) => {
+    if (!curPub || !curPub.figures || !curPub.figures.length) return;
+    const figs = curPub.figures;
+    curFigIdx = (fi + figs.length) % figs.length;
+    const f = figs[curFigIdx];
+    const zh = document.documentElement.lang === 'zh-CN';
+    pmImg.src = f.src;
+    pmImg.alt = zh ? f.capZh : f.capEn;
+    pmCap.textContent = zh ? f.capZh : f.capEn;
+    const multi = figs.length > 1;
+    pmBadge.hidden = !multi;
+    pmPrev.hidden = !multi;
+    pmNext.hidden = !multi;
+    if (multi) pmBadge.textContent = (curFigIdx + 1) + ' / ' + figs.length;
+    pmThumbs.querySelectorAll('.pm-thumb').forEach((b, idx) => b.classList.toggle('active', idx === curFigIdx));
+  };
+
+  const openPubModal = (idx, figIdx = 0) => {
     const p = PUB_DATA[idx];
     if (!p) return;
+    curPub = p;
     const zh = document.documentElement.lang === 'zh-CN';
     if (p.badgeKey) {
       mBadge.innerHTML = zh ? ZH[p.badgeKey] : EN[p.badgeKey];
@@ -1592,6 +1756,27 @@ if (pubModal) {
     mTitle.textContent = p.title;
     mAuthors.textContent = p.authors;
     mVenue.textContent = p.venue + ' · doi:' + p.doi;
+    if (p.figures && p.figures.length) {
+      mGallery.hidden = false;
+      pmThumbs.innerHTML = '';
+      if (p.figures.length > 1) {
+        pmThumbs.hidden = false;
+        p.figures.forEach((fg, i) => {
+          const tb = document.createElement('button');
+          tb.type = 'button';
+          tb.className = 'pm-thumb';
+          tb.setAttribute('aria-label', zh ? fg.capZh : fg.capEn);
+          tb.innerHTML = '<img src="' + fg.src + '" alt="" loading="lazy" decoding="async">';
+          tb.addEventListener('click', () => renderModalFigure(i));
+          pmThumbs.appendChild(tb);
+        });
+      } else {
+        pmThumbs.hidden = true;
+      }
+      renderModalFigure(figIdx);
+    } else {
+      mGallery.hidden = true;
+    }
     mAbs.textContent = (zh ? ZH[p.absKey] : EN[p.absKey]).replace(/<[^>]+>/g, '');
     mBib.textContent = p.bibtex;
     mBib.hidden = false;
@@ -1631,18 +1816,56 @@ if (pubModal) {
     pubModal.hidden = true;
     if (pubLastFocus) pubLastFocus.focus();
   };
-  document.querySelectorAll('[data-open-pub]').forEach((btn) => {
-    btn.addEventListener('click', (e) => { e.stopPropagation(); openPubModal(+btn.dataset.openPub); });
+  const zoomModalFigure = () => {
+    if (!curPub || !curPub.figures || !curPub.figures.length || !window.__openLightboxGallery) return;
+    const zh = document.documentElement.lang === 'zh-CN';
+    const items = curPub.figures.map((f) => ({ src: f.src, alt: zh ? f.capZh : f.capEn, cap: zh ? f.capZh : f.capEn }));
+    window.__openLightboxGallery(items, curFigIdx);
+  };
+  pmPrev.addEventListener('click', (e) => { e.stopPropagation(); renderModalFigure(curFigIdx - 1); });
+  pmNext.addEventListener('click', (e) => { e.stopPropagation(); renderModalFigure(curFigIdx + 1); });
+  pmStage.addEventListener('click', zoomModalFigure);
+  pmStage.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoomModalFigure(); } });
+
+  // Card-level mini-thumbnail switcher
+  document.querySelectorAll('.pub-thumb-btn').forEach((tb) => {
+    tb.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pubIdx = +tb.dataset.thumbPub, fIdx = +tb.dataset.thumbIdx;
+      const fig = PUB_DATA[pubIdx] && PUB_DATA[pubIdx].figures[fIdx];
+      if (!fig) return;
+      const media = tb.closest('.pub-media');
+      const frame = media.querySelector('.pub-fig-frame');
+      const mainImg = frame.querySelector('img');
+      mainImg.src = fig.src;
+      frame.dataset.figIdx = String(fIdx);
+      media.querySelectorAll('.pub-thumb-btn').forEach((b) => b.classList.toggle('active', b === tb));
+    });
+  });
+
+  document.querySelectorAll('[data-open-pub]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPubModal(+el.dataset.openPub, +(el.dataset.figIdx || 0));
+    });
   });
   document.querySelectorAll('.pub[data-pub-idx]').forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) return;
-      openPubModal(+card.dataset.pubIdx);
+      if (e.target.closest('a, button, .pub-media')) return;
+      openPubModal(+card.dataset.pubIdx, 0);
     });
   });
   mClose.addEventListener('click', closePubModal);
   pubModal.addEventListener('click', (e) => { if (e.target === pubModal) closePubModal(); });
-  document.addEventListener('keydown', (e) => { if (!pubModal.hidden && e.key === 'Escape') closePubModal(); });
+  document.addEventListener('keydown', (e) => {
+    const lb = document.getElementById('lightbox');
+    if (pubModal.hidden || (lb && !lb.hidden)) return;
+    if (e.key === 'Escape') closePubModal();
+    if (curPub && curPub.figures && curPub.figures.length > 1) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); renderModalFigure(curFigIdx - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); renderModalFigure(curFigIdx + 1); }
+    }
+  });
 }
 
 // ---------- click-to-load live wind globe ----------
@@ -1722,21 +1945,34 @@ if (figScroller) {
   const showLbAt = (idx) => {
     if (!lbList.length) return;
     lbIdx = (idx + lbList.length) % lbList.length;
-    const im = lbList[lbIdx];
-    lbImg.src = im.src;
-    lbImg.alt = im.alt;
-    lbCap.textContent = im.closest('.fig-card').querySelector('figcaption').textContent.trim();
-    if (lbCounter) lbCounter.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    const item = lbList[lbIdx];
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    lbCap.textContent = item.cap;
+    if (lbCounter) {
+      lbCounter.hidden = lbList.length <= 1;
+      lbCounter.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    }
     if (lbPrev) lbPrev.hidden = lbList.length <= 1;
     if (lbNext) lbNext.hidden = lbList.length <= 1;
   };
-  const openLb = (im) => {
-    lbList = [...figScroller.querySelectorAll('.fig-card:not(.filtered-out) img')];
-    const startIdx = Math.max(0, lbList.indexOf(im));
+  const openLightboxGallery = (items, startIdx = 0) => {
+    if (!items || !items.length) return;
+    lbList = items;
     showLbAt(startIdx);
     lastFocus = document.activeElement;
     lb.hidden = false;
     lbClose.focus();
+  };
+  window.__openLightboxGallery = openLightboxGallery;
+  const openLb = (im) => {
+    const imgs = [...figScroller.querySelectorAll('.fig-card:not(.filtered-out) img')];
+    const items = imgs.map((el) => ({
+      src: el.src,
+      alt: el.alt,
+      cap: el.closest('.fig-card').querySelector('figcaption').textContent.trim()
+    }));
+    openLightboxGallery(items, Math.max(0, imgs.indexOf(im)));
   };
   const closeLb = () => {
     if (lb.hidden) return;
