@@ -22,19 +22,19 @@
   --bg:#0b1220;
   --bg-soft:#0f1830;
   --surface:#111c36;
-  --glass:rgba(17,28,54,.56);
-  --glass-hover:rgba(22,36,68,.72);
+  --card-bg:linear-gradient(180deg,rgba(22,36,68,.88),rgba(13,22,44,.94));
+  --card-bg-hover:linear-gradient(180deg,rgba(28,46,84,.94),rgba(15,26,52,.97));
   --line:rgba(148,180,255,.15);
   --line-top:rgba(255,255,255,.17);
   --text:#e8eefc;
   --muted:#a6b9dc;
   --accent:#4cc3ff;
   --accent-2:#38e0c8;
-  --shadow-card:0 10px 30px rgba(0,0,0,.28);
-  --shadow-card-hover:0 18px 44px rgba(0,0,0,.46),0 0 0 1px rgba(76,195,255,.16);
+  --shadow-card:0 10px 28px rgba(0,0,0,.28);
+  --shadow-card-hover:0 18px 42px rgba(0,0,0,.46),0 0 0 1px rgba(76,195,255,.18);
   --ease-out:cubic-bezier(.23,1,.32,1);
   --ease-spring:cubic-bezier(.25,.7,.3,1.15);
-  --dur-fast:.16s; --dur-base:.25s; --dur-slow:.65s;
+  --dur-fast:.16s; --dur-base:.25s; --dur-slow:.52s;
   --r-sm:8px; --r-md:12px; --r-full:999px;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px;
   --ring:var(--accent); --destructive:#ff7a7a;
@@ -61,7 +61,7 @@ a:hover{text-decoration:underline}
   position:sticky;top:0;z-index:50;
   display:flex;justify-content:space-between;align-items:center;
   padding:14px clamp(20px,4.5vw,64px);
-  background:rgba(11,18,32,.76);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  background:rgba(11,18,32,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid rgba(255,255,255,.08);
 }
 .brand{
@@ -142,8 +142,7 @@ a:hover{text-decoration:underline}
 .orbit-stage.done{opacity:0;visibility:hidden}
 .orbit-scrim{
   position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 68% 66% at 50% 44%,rgba(7,13,26,.78) 0%,rgba(7,13,26,.54) 48%,rgba(7,13,26,.14) 80%,transparent 100%);
-  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  background:radial-gradient(ellipse 68% 66% at 50% 44%,rgba(7,13,26,.86) 0%,rgba(7,13,26,.66) 48%,rgba(7,13,26,.18) 80%,transparent 100%);
 }
 #orbitCanvas{
   position:absolute;left:50%;top:0;transform:translateX(-50%);
@@ -152,8 +151,8 @@ a:hover{text-decoration:underline}
 .orbit-ctrl{
   position:absolute;top:18px;right:clamp(18px,4vw,56px);z-index:8;pointer-events:auto;
   display:inline-flex;align-items:center;gap:7px;
-  background:rgba(15,24,48,.62);
-  backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
+  background:rgba(15,24,48,.78);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   border:1px solid rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.28);
   border-radius:999px;padding:7px 14px;min-height:36px;
   color:rgba(232,238,252,.9);font-size:12.5px;font-weight:600;font-family:var(--sans);
@@ -192,26 +191,36 @@ a:hover{text-decoration:underline}
 .hero-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{border-radius:999px;padding:10px 24px;font-weight:600;font-size:15px}
 .btn:hover{text-decoration:none}
-.btn-primary{background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06263b;box-shadow:0 8px 24px rgba(76,195,255,.22)}
-.btn-primary:hover{filter:brightness(1.08);box-shadow:0 10px 28px rgba(76,195,255,.32)}
-.btn-ghost{background:rgba(17,28,54,.45);backdrop-filter:blur(10px);border:1px solid var(--line);border-top-color:var(--line-top);color:var(--text)}
-.btn-ghost:hover{border-color:rgba(76,195,255,.55);background:rgba(76,195,255,.10)}
+.btn-primary{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06263b;
+  box-shadow:0 8px 24px rgba(76,195,255,.22);display:inline-flex;align-items:center;gap:6px;
+}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 12px 28px rgba(76,195,255,.34)}
+.btn-ghost{background:rgba(17,28,54,.78);border:1px solid var(--line);border-top-color:var(--line-top);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(76,195,255,.55);background:rgba(25,42,78,.92);transform:translateY(-1px)}
 .stats{
   display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
   max-width:1080px;margin:38px auto 52px;
 }
 .stat{
-  background:var(--glass);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  position:relative;overflow:hidden;display:block;color:inherit;
+  background:var(--card-bg);
   border:1px solid var(--line);border-top-color:var(--line-top);border-radius:16px;
   padding:20px 18px;text-align:left;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);
-  transition:transform .22s var(--ease-out),border-color .22s var(--ease-out),background-color .22s var(--ease-out),box-shadow .22s var(--ease-out);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--shadow-card);
+  transition:transform .22s var(--ease-out),border-color .22s var(--ease-out),box-shadow .22s var(--ease-out);
 }
 .stat:hover{
-  transform:translateY(-2px);background:var(--glass-hover);
-  border-color:rgba(76,195,255,.36);border-top-color:rgba(165,225,255,.42);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),var(--shadow-card-hover);
+  text-decoration:none;transform:translateY(-3px);background:var(--card-bg-hover);
+  border-color:rgba(76,195,255,.4);border-top-color:rgba(165,225,255,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--shadow-card-hover);
 }
+.stat::after{
+  content:'→';position:absolute;top:16px;right:16px;font-size:14px;color:var(--accent);
+  opacity:0;transform:translateX(-4px);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);
+}
+.stat:hover::after{opacity:.85;transform:translateX(0)}
 .stat strong{
   display:block;font-variant-numeric:tabular-nums;font-family:var(--serif);font-size:30px;font-weight:600;
   background:linear-gradient(120deg,var(--accent),var(--accent-2));
@@ -241,21 +250,28 @@ a:hover{text-decoration:underline}
 .two-col em{color:rgba(232,238,252,.92)}
 @media(max-width:760px){.two-col{grid-template-columns:1fr}}
 
-/* ---------- cards ---------- */
+/* ---------- cards + cursor spotlight ---------- */
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cards-3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:980px){.cards-3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.cards,.cards-3{grid-template-columns:1fr}}
 .card{
-  background:var(--glass);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  position:relative;overflow:hidden;contain:layout paint;
+  background:var(--card-bg);
   border:1px solid var(--line);border-top-color:var(--line-top);border-radius:16px;padding:26px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow-card);
-  transition:transform .24s var(--ease-out),border-color .24s var(--ease-out),background-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);
+  transition:transform .24s var(--ease-out),border-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
 }
+.card::before,.stat::before,.pub::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(76,195,255,.11),transparent 65%);
+  transition:opacity .25s var(--ease-out);
+}
+.card:hover::before,.stat:hover::before,.pub:hover::before{opacity:1}
 .card:hover{
-  transform:translateY(-4px);background:var(--glass-hover);
-  border-color:rgba(76,195,255,.42);border-top-color:rgba(165,225,255,.45);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),var(--shadow-card-hover);
+  transform:translateY(-4px);background:var(--card-bg-hover);
+  border-color:rgba(76,195,255,.42);border-top-color:rgba(165,225,255,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),var(--shadow-card-hover);
 }
 .card h3{font-size:18px;margin-bottom:10px;letter-spacing:-.005em}
 .card p{color:var(--muted);font-size:15px;line-height:1.74}
@@ -266,16 +282,27 @@ a:hover{text-decoration:underline}
 
 /* ---------- publications ---------- */
 .pub{
+  position:relative;overflow:hidden;contain:layout paint;cursor:pointer;
   border:1px solid var(--line);border-top-color:var(--line-top);border-radius:16px;padding:28px;margin-bottom:16px;
-  background:var(--glass);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow-card);
-  transition:border-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
+  background:var(--card-bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);
+  transition:transform .24s var(--ease-out),border-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
 }
-.pub:hover{border-color:rgba(76,195,255,.36);border-top-color:rgba(165,225,255,.38)}
+.pub:hover{
+  transform:translateY(-3px);
+  border-color:rgba(76,195,255,.42);border-top-color:rgba(165,225,255,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),var(--shadow-card-hover);
+}
 .pub.featured{
-  background:linear-gradient(160deg,rgba(76,195,255,.12),rgba(56,224,200,.06) 55%,var(--glass));
-  border-color:rgba(76,195,255,.38);border-top-color:rgba(165,225,255,.46);
+  background:linear-gradient(160deg,rgba(76,195,255,.14),rgba(56,224,200,.06) 52%,rgba(14,24,48,.96));
+  border-color:rgba(76,195,255,.38);border-top-color:rgba(165,225,255,.48);
 }
+.pub-detail-btn{
+  margin-left:auto;background:rgba(76,195,255,.10);border:1px solid rgba(76,195,255,.32);
+  color:var(--accent);border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:600;
+  cursor:pointer;font-family:var(--sans);transition:background-color .16s,border-color .16s,color .16s;
+}
+.pub-detail-btn:hover{background:rgba(76,195,255,.22);border-color:var(--accent);color:#fff}
 .pub-badge{
   display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   color:#06263b;background:linear-gradient(120deg,var(--accent),var(--accent-2));
@@ -285,7 +312,7 @@ a:hover{text-decoration:underline}
 .pub-authors{margin-top:8px;font-size:15px;color:var(--text)}
 .pub-venue{margin-top:2px;font-size:14.5px;color:var(--muted)}
 .pub-abs{margin-top:12px;font-size:15px;color:var(--muted)}
-.pub-links{margin-top:14px;display:flex;gap:20px;font-weight:600;font-size:14.5px}
+.pub-links{margin-top:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:14.5px}
 .pub-note{color:var(--muted);font-size:14.5px;margin-top:6px}
 
 /* ---------- contact ---------- */
@@ -358,14 +385,14 @@ a:hover{text-decoration:underline}
 }
 .fig-scroller::-webkit-scrollbar{height:6px}
 .fig-scroller::-webkit-scrollbar-thumb{background:rgba(76,195,255,.35);border-radius:3px}
-.fig-card{position:relative;
+.fig-card{position:relative;contain:layout paint;
   flex:0 0 min(540px,86%);scroll-snap-align:start;align-self:flex-start;
-  background:var(--glass);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);
+  background:var(--card-bg);
   border:1px solid var(--line);border-top-color:var(--line-top);border-radius:16px;padding:16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow-card);
-  transition:border-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);
+  transition:transform .24s var(--ease-out),border-color .24s var(--ease-out),box-shadow .24s var(--ease-out);
 }
-.fig-card:hover{border-color:rgba(76,195,255,.38);border-top-color:rgba(165,225,255,.42)}
+.fig-card:hover{transform:translateY(-3px);border-color:rgba(76,195,255,.4);border-top-color:rgba(165,225,255,.45);box-shadow:var(--shadow-card-hover)}
 .fig-card img{
   width:100%;height:auto;background:#fff;border-radius:10px;
   cursor:zoom-in;display:block;transition:transform .35s var(--ease-out);
@@ -526,19 +553,180 @@ footer{
   border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
 }
 
-/* ---------- reveal animation (BlurFade) ---------- */
+/* ---------- reveal animation (GPU-only fast fade) ---------- */
 .reveal{
-  opacity:0;transform:translateY(8px);filter:blur(5px);
-  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out),filter var(--dur-slow) var(--ease-out);
+  opacity:0;transform:translateY(10px);
+  transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out);
 }
-.reveal.visible{opacity:1;transform:none;filter:none}
+.reveal.visible{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;filter:none;transition:none}
+  .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
 @media(prefers-reduced-transparency:reduce){
-  .nav,.stat,.card,.pub,.fig-card,.orbit-ctrl,#toast,.mobile-menu{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
+  .nav,.orbit-ctrl,#toast,.mobile-menu,.dock{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
 }
+
+/* ---------- floating vertical section rail (wide desktop) ---------- */
+.side-rail{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:42;
+  display:none;flex-direction:column;align-items:flex-end;gap:12px;
+}
+@media(min-width:1380px){.side-rail{display:flex}}
+.side-rail::before{
+  content:'';position:absolute;right:5px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,transparent,rgba(76,195,255,.35) 15%,rgba(56,224,200,.35) 85%,transparent);
+  pointer-events:none;
+}
+.srail-dot{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  color:var(--muted);text-decoration:none;padding:3px 0;
+}
+.srail-dot:hover{text-decoration:none}
+.srail-label{
+  font-size:12px;font-weight:600;color:var(--text);
+  background:rgba(15,24,48,.92);border:1px solid var(--line);border-top-color:var(--line-top);
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+  opacity:0;transform:translateX(6px);pointer-events:none;
+  transition:opacity .18s var(--ease-out),transform .18s var(--ease-out);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.srail-dot:hover .srail-label,.srail-dot:focus-visible .srail-label{opacity:1;transform:translateX(0)}
+.srail-pip{
+  width:11px;height:11px;border-radius:50%;flex:0 0 auto;
+  background:var(--bg);border:2px solid rgba(157,177,216,.48);
+  transition:transform .2s var(--ease-out),background-color .2s,border-color .2s,box-shadow .2s;
+}
+.srail-dot:hover .srail-pip{border-color:var(--accent);transform:scale(1.2)}
+.srail-dot.active .srail-pip{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));border-color:transparent;
+  transform:scale(1.25);box-shadow:0 0 10px rgba(76,195,255,.75);
+}
+
+/* ---------- click-to-load live wind stage ---------- */
+.wind-stage{
+  position:relative;margin-top:18px;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);border-top-color:var(--line-top);
+  background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(26,54,96,.72),rgba(6,10,22,.96));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-card);
+  min-height:360px;
+}
+.wind-stage.active{min-height:min(72vh,640px)}
+.wind-cover{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:56px 24px;min-height:360px;gap:14px;
+}
+.wind-cover-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
+.wind-cover-badge{
+  position:relative;z-index:1;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-2);background:rgba(56,224,200,.1);border:1px solid rgba(56,224,200,.32);
+  border-radius:999px;padding:4px 14px;
+}
+.wind-cover h3{position:relative;z-index:1;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--text)}
+.wind-cover p{position:relative;z-index:1;max-width:560px;color:var(--muted);font-size:14.5px}
+.wind-launch{
+  position:relative;z-index:1;margin-top:6px;display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#06263b;
+  border:none;border-radius:999px;padding:11px 24px;font-size:15px;font-weight:700;font-family:var(--sans);
+  cursor:pointer;box-shadow:0 10px 28px rgba(76,195,255,.28);
+  transition:transform .2s var(--ease-out),filter .2s,box-shadow .2s;
+}
+.wind-launch:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 14px 34px rgba(76,195,255,.38)}
+.wind-unload{
+  position:absolute;top:14px;right:14px;z-index:4;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(11,18,32,.86);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.32);
+  color:var(--text);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;
+  cursor:pointer;font-family:var(--sans);transition:border-color .2s,background-color .2s,color .2s;
+}
+.wind-unload:hover{border-color:var(--accent);background:rgba(76,195,255,.2);color:#fff}
+
+/* ---------- publication detail modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:220;background:rgba(4,8,18,.82);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  position:relative;width:min(760px,94vw);max-height:86vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(20,33,62,.98),rgba(11,18,34,.99));
+  border:1px solid rgba(148,180,255,.24);border-top-color:rgba(255,255,255,.28);
+  border-radius:20px;padding:34px clamp(22px,4vw,38px);
+  box-shadow:0 28px 80px rgba(0,0,0,.65);
+  animation:modalIn .24s var(--ease-out);
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{
+  position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.3);
+  background:rgba(17,28,54,.85);color:var(--text);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:border-color .2s,color .2s,background-color .2s;
+}
+.modal-close .icon{transition:transform .28s var(--ease-out);margin-left:0}
+.modal-close:hover{border-color:var(--accent);color:var(--accent);background:rgba(76,195,255,.16)}
+.modal-close:hover .icon{transform:rotate(90deg)}
+.modal-card h3{font-family:var(--serif);font-size:clamp(20px,2.5vw,25px);line-height:1.35;padding-right:44px}
+.modal-meta{margin-top:10px;font-size:15px;color:var(--text)}
+.modal-venue{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.modal-abs{margin-top:18px;font-size:15.5px;line-height:1.82;color:rgba(232,238,252,.84)}
+.modal-actions{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.modal-bib{
+  margin-top:14px;padding:14px 16px;border-radius:12px;
+  background:rgba(6,10,22,.78);border:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.6;
+  color:#b9d4ff;overflow-x:auto;white-space:pre;
+}
+
+/* ---------- lightbox gallery nav ---------- */
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:205;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.32);
+  background:rgba(15,24,48,.82);color:var(--text);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:border-color .2s,color .2s,background-color .2s,transform .2s;
+}
+.lb-nav:hover{border-color:var(--accent);color:var(--accent);background:rgba(76,195,255,.18);transform:translateY(-50%) scale(1.06)}
+#lbPrev{left:clamp(12px,2.5vw,28px)}
+#lbNext{right:clamp(12px,2.5vw,28px)}
+.lb-counter{
+  position:absolute;top:24px;left:24px;
+  font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;
+  background:rgba(15,24,48,.78);border:1px solid var(--line);border-radius:999px;padding:5px 14px;
+}
+
+/* ---------- contact interactive glass dock ---------- */
+.dock-wrap{margin-top:34px;display:flex;justify-content:center}
+.dock{
+  display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:20px;
+  background:rgba(20,33,62,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.11);border-top-color:rgba(255,255,255,.26);
+  box-shadow:0 14px 36px rgba(0,0,0,.42);
+}
+.dock-item{
+  position:relative;width:44px;height:44px;border-radius:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);
+  color:var(--text);cursor:pointer;text-decoration:none;
+  transition:transform .22s var(--ease-spring),background-color .2s,border-color .2s,color .2s;
+}
+.dock-item:hover{
+  transform:translateY(-5px) scale(1.12);text-decoration:none;
+  background:rgba(76,195,255,.18);border-color:rgba(76,195,255,.5);color:#fff;
+}
+.dock-item svg{width:20px;height:20px;margin:0}
+.dock-tip{
+  position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,4px);
+  background:rgba(11,18,32,.95);border:1px solid var(--line);border-top-color:var(--line-top);
+  color:var(--text);font-size:12px;font-weight:600;white-space:nowrap;
+  padding:4px 10px;border-radius:8px;opacity:0;pointer-events:none;
+  transition:opacity .18s var(--ease-out),transform .18s var(--ease-out);
+  box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+.dock-item:hover .dock-tip,.dock-item:focus-visible .dock-tip{opacity:1;transform:translate(-50%,0)}
+.dock-sep{width:1px;height:24px;background:rgba(255,255,255,.12);margin:0 2px}
 
 /* ---------- interaction polish: press feedback + focus ring ---------- */
 .btn,.lang-btn,.menu-btn,.nav-cta,.copy-btn,.fig-filter,.pub-arrow,.chip-link,.tag-link{
@@ -590,6 +778,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
+
+<nav class="side-rail" aria-label="Section progress">
+  <a class="srail-dot active" href="#top" data-rail="top"><span class="srail-label" data-i18n="rail_top">Top</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#about" data-rail="about"><span class="srail-label" data-i18n="nav_about">About</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#research" data-rail="research"><span class="srail-label" data-i18n="nav_research">Research</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#publications" data-rail="publications"><span class="srail-label" data-i18n="nav_pubs">Publications</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#projects" data-rail="projects"><span class="srail-label" data-i18n="nav_projects">Projects</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#figures" data-rail="figures"><span class="srail-label" data-i18n="nav_figures">Figures</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#outputs" data-rail="outputs"><span class="srail-label" data-i18n="nav_outputs">Patents &amp; Software</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#wind" data-rail="wind"><span class="srail-label" data-i18n="sec_wind">Live Earth wind</span><span class="srail-pip"></span></a>
+  <a class="srail-dot" href="#contact" data-rail="contact"><span class="srail-label" data-i18n="nav_contact">Contact</span><span class="srail-pip"></span></a>
+</nav>
 
 <header class="nav">
   <a class="brand" href="#top">RaySpaniare</a>
@@ -664,10 +864,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
         <a class="btn btn-ghost" href="mailto:yuanwenrui24@mails.ucas.ac.cn" data-i18n="hero_btn_email">Email ↗</a>
       </div>
       <div class="stats">
-        <div class="stat"><strong data-count="3">0</strong><span data-i18n="stat1">first-author journal articles (CEE · JH · Geospatial)</span></div>
-        <div class="stat"><strong data-count="2">0</strong><span data-i18n="stat2">invention patents</span></div>
-        <div class="stat"><strong data-count="6">0</strong><span data-i18n="stat3">software copyrights</span></div>
-        <div class="stat"><strong data-count="9">0</strong><span data-i18n="stat4">open-source repositories on GitHub</span></div>
+        <a class="stat" href="#publications"><strong data-count="3">0</strong><span data-i18n="stat1">first-author journal articles (CEE · JH · Geospatial)</span></a>
+        <a class="stat" href="#outputs"><strong data-count="2">0</strong><span data-i18n="stat2">invention patents</span></a>
+        <a class="stat" href="#outputs"><strong data-count="6">0</strong><span data-i18n="stat3">software copyrights</span></a>
+        <a class="stat" href="#projects"><strong data-count="9">0</strong><span data-i18n="stat4">open-source repositories on GitHub</span></a>
       </div>
     </div>
     <svg class="hydro" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -773,7 +973,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
         <button type="button" class="pub-arrow" id="pubNext" aria-label="Next"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
       <div class="pub-scroller" id="pubScroller" tabindex="0" aria-label="Publications">
-<article class="pub featured">
+<article class="pub featured" data-pub-idx="0">
       <div class="pub-badge" data-i18n="pub1_badge">Featured · Communications Earth &amp; Environment</div>
       <h3>A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Zhonghui Lin</p>
@@ -788,9 +988,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HydroMoE" target="_blank" rel="noopener" data-i18n="link_code">Code ↗</a>
         <a href="https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai" target="_blank" rel="noopener" data-i18n="link_behind">Behind the paper ↗</a>
+        <button type="button" class="pub-detail-btn" data-open-pub="0" data-i18n="pub_details">Details &amp; BibTeX</button>
       </p>
     </article>
-<article class="pub">
+<article class="pub" data-pub-idx="1">
       <h3>Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chaoyang Du, Chesheng Zhan</p>
       <p class="pub-venue"><em class="j-q1">Journal of Hydrology</em> 680 (2026) ·
@@ -801,9 +1002,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       open-source HPA-UDE project.</p>
       <p class="pub-links">
         <a href="https://github.com/RaySpaniare/HPA-UDE" target="_blank" rel="noopener" data-i18n="link_code2">Code ↗</a>
+        <button type="button" class="pub-detail-btn" data-open-pub="1" data-i18n="pub_details">Details &amp; BibTeX</button>
       </p>
     </article>
-<article class="pub">
+<article class="pub" data-pub-idx="2">
       <h3>Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction</h3>
       <p class="pub-authors"><strong>Wenrui Yuan</strong>, Shi Hu, Chesheng Zhan, Guoqiang Wang, Youyu Luo</p>
       <p class="pub-venue"><em class="j-q2">Geo-Spatial Information Science</em> (2025) ·
@@ -811,6 +1013,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
       <p class="pub-abs" data-i18n="pub3_abs">A machine-learning method for downscaling land surface temperature, built on
       feature interaction between Landsat 9 and Sentinel-2 — sharper thermal imagery for
       land-surface and hydrological analysis.</p>
+      <p class="pub-links">
+        <button type="button" class="pub-detail-btn" data-open-pub="2" data-i18n="pub_details">Details &amp; BibTeX</button>
+      </p>
     </article>
       </div>
     </div>
@@ -943,9 +1148,30 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
   <section id="wind" class="section reveal">
     <h2><span class="sec-no">07</span> <span data-i18n="sec_wind">Live Earth wind</span></h2>
     <p data-i18n="wind_p">Real-time global surface wind (GFS), rendered by earth.nullschool.net. Drag to rotate, click anywhere to read the wind.</p>
-    <div style="border:1px solid var(--line);border-top-color:var(--line-top);border-radius:16px;overflow:hidden;margin-top:18px;box-shadow:var(--shadow-card)">
-      <iframe title="Live Earth wind — earth.nullschool.net" loading="lazy" style="width:100%;height:min(72vh,640px);border:0;display:block;background:#060812"
-        src="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449"></iframe>
+    <div id="windStage" class="wind-stage">
+      <div id="windCover" class="wind-cover">
+        <svg class="wind-cover-bg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="rgba(76,195,255,.35)" stroke-width="1.2">
+            <circle cx="600" cy="200" r="155" stroke-dasharray="4 6"/>
+            <ellipse cx="600" cy="200" rx="90" ry="155" stroke-opacity=".5"/>
+            <ellipse cx="600" cy="200" rx="155" ry="62" stroke-opacity=".5"/>
+            <path d="M80,260 C240,180 420,240 600,170 C780,100 960,170 1140,110" stroke="rgba(56,224,200,.55)" stroke-width="1.8"/>
+            <path d="M60,310 C260,240 440,290 620,225 C800,160 980,220 1160,165" stroke="rgba(76,195,255,.45)" stroke-width="1.4"/>
+            <path d="M90,150 C280,100 460,150 640,110 C820,70 980,120 1130,85" stroke="rgba(76,195,255,.35)"/>
+          </g>
+        </svg>
+        <span class="wind-cover-badge">GFS / NCEP · Interactive 3D Globe</span>
+        <h3 data-i18n="wind_cover_t">Launch interactive global wind field</h3>
+        <p data-i18n="wind_cover_p">Loaded on demand to keep page scrolling silky smooth. Once active, drag to spin the globe or click any coordinate to read wind speed.</p>
+        <button type="button" id="windLaunch" class="wind-launch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span data-i18n="wind_launch">Load live wind globe</span>
+        </button>
+      </div>
+      <button type="button" id="windUnload" class="wind-unload" hidden>
+        <span data-i18n="wind_unload">Close globe</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
     </div>
     <p style="margin-top:10px;font-size:13px;opacity:.75" data-i18n="wind_credit">Wind visualization: <a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449" target="_blank" rel="noopener">earth.nullschool.net</a> · Data: GFS / NCEP · <a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449" target="_blank" rel="noopener">Open full screen</a></p>
   </section>
@@ -971,15 +1197,56 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     </div>
     <p class="collab" data-i18n="c_collab">I am glad to talk about hybrid hydrological modelling, large-sample
     benchmarks, and where physics–AI models fail. The fastest way to reach me is email.</p>
+    <div class="dock-wrap">
+      <div class="dock" role="group" aria-label="Quick actions">
+        <a class="dock-item" href="mailto:yuanwenrui24@mails.ucas.ac.cn" aria-label="Send email" data-no-ext>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="dock-tip" data-i18n="dock_email">Send Email</span>
+        </a>
+        <button type="button" class="dock-item copy-btn-dock" data-copy="yuanwenrui24@mails.ucas.ac.cn" aria-label="Copy email address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span class="dock-tip" data-i18n="dock_copy">Copy Email</span>
+        </button>
+        <a class="dock-item" href="https://github.com/RaySpaniare" target="_blank" rel="noopener" aria-label="GitHub" data-no-ext>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span class="dock-tip">GitHub</span>
+        </a>
+        <a class="dock-item" href="https://www.researchgate.net/profile/Wenrui-Yuan-2" target="_blank" rel="noopener" aria-label="ResearchGate" data-no-ext>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span class="dock-tip">ResearchGate</span>
+        </a>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <a class="dock-item" href="#top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+          <span class="dock-tip" data-i18n="dock_top">Back to Top</span>
+        </a>
+      </div>
+    </div>
   </section>
 
 </main>
 
+<div id="pubModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pubModalTitle">
+  <div class="modal-card">
+    <button type="button" id="pubModalClose" class="modal-close" aria-label="Close"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+    <div id="pubModalBadge" class="pub-badge" hidden></div>
+    <h3 id="pubModalTitle"></h3>
+    <p id="pubModalAuthors" class="modal-meta"></p>
+    <p id="pubModalVenue" class="modal-venue"></p>
+    <p id="pubModalAbs" class="modal-abs"></p>
+    <div id="pubModalActions" class="modal-actions"></div>
+    <pre id="pubModalBib" class="modal-bib" hidden></pre>
+  </div>
+</div>
+
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Figure full view">
+  <span id="lbCounter" class="lb-counter">1 / 6</span>
+  <button type="button" id="lbPrev" class="lb-nav" aria-label="Previous figure"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button type="button" id="lbNext" class="lb-nav" aria-label="Next figure"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   <img id="lightbox-img" alt="Figure full view" decoding="async">
   <div id="lightbox-cap"></div>
   <button type="button" id="lightbox-close" aria-label="Close"><svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <span id="lightbox-hint" data-i18n="lb_hint">Click anywhere or press Esc to close</span>
+  <span id="lightbox-hint" data-i18n="lb_hint">Use ← → to browse · Click outside or press Esc to close</span>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -994,7 +1261,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 const ICON_EXT = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
 const ICON_CHECK = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 function decorateIcons() {
-  document.querySelectorAll('a[target="_blank"], a[href^="mailto:"]').forEach((a) => {
+  document.querySelectorAll('a[target="_blank"]:not([data-no-ext]), a[href^="mailto:"]:not([data-no-ext])').forEach((a) => {
     a.childNodes.forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/\s*↗\s*$/, ''); });
     if (!a.querySelector('.icon')) a.insertAdjacentHTML('beforeend', ICON_EXT);
   });
@@ -1138,13 +1405,22 @@ const ZH = {
   out_p2: '我的工作原则：先用预实验验证科学现象，再决定规模；优先复用已有结果与缓存，不默认重训；保持数据版本、代码与图件可复现——条件允许时，代码与数据在 GitHub 与 Zenodo 上开放管理。',
   sec_wind: '全球实时风场',
   wind_p: '基于 earth.nullschool.net 的全球近地面实时风场（GFS）。可拖拽旋转地球，点击任意位置查看风速与风向。',
+  wind_cover_t: '启动全球实时风场交互地球',
+  wind_cover_p: '默认按需加载以保持页面极致流畅；启动后可拖拽旋转地球，点击任意经纬度读取实时风速，并可随时关闭释放资源。',
+  wind_launch: '加载实时风场',
+  wind_unload: '关闭风场',
   wind_credit: '风场可视化：<a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449" target="_blank" rel="noopener">earth.nullschool.net</a> · 数据来源：GFS / NCEP · <a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449" target="_blank" rel="noopener">新窗口打开全屏</a>',
   sec_contact: '联系方式',
   c_affil_label: '单位',
   c_affil: '中国科学院地理科学与资源研究所<br>北京市朝阳区大屯路甲 11 号，100101',
   c_email_label: '邮箱',
   c_collab: '欢迎交流混合水文建模、大样本基准，以及物理–AI 模型在哪里失效。联系我最快的方式是邮件。',
-  lb_hint: '点击任意处或按 Esc 关闭',
+  rail_top: '顶部',
+  pub_details: '详情与引用',
+  dock_email: '发送邮件',
+  dock_copy: '复制邮箱',
+  dock_top: '返回顶部',
+  lb_hint: '支持 ← → 键切换图件 · 点击空白处或按 Esc 关闭',
   footer: '© 2026 袁文锐 · 原生 HTML/CSS 构建 · 托管于 GitHub Pages'
 };
 
@@ -1214,12 +1490,15 @@ if (pubScroller) {
   pubNext.addEventListener('click', () => goTo(Math.min(pubCards.length - 1, current + 1)));
 }
 
-// ---------- reading progress + scrollspy ----------
+// ---------- reading progress + scrollspy + floating side rail ----------
 const progressBar = document.getElementById('progress');
 const spyLinks = document.querySelectorAll('.nav nav a[href^="#"], .mobile-menu a[href^="#"]');
+const railDots = document.querySelectorAll('.srail-dot');
 const firstSection = document.querySelector('main section[id]');
 const setSpyActive = (id) => {
   spyLinks.forEach((a) => a.classList.toggle('active', Boolean(id) && a.getAttribute('href') === '#' + id));
+  const railKey = id || 'top';
+  railDots.forEach((d) => d.classList.toggle('active', d.dataset.rail === railKey));
 };
 window.addEventListener('scroll', () => {
   const h = document.documentElement;
@@ -1235,6 +1514,163 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-38% 0px -55% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+
+// ---------- lightweight cursor spotlight on cards ----------
+if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
+  document.querySelectorAll('.card, .stat, .pub').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+    }, { passive: true });
+  });
+}
+
+// ---------- publication detail modal + BibTeX ----------
+const PUB_DATA = [
+  {
+    badgeKey: 'pub1_badge',
+    title: 'A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation',
+    authors: 'Wenrui Yuan, Shi Hu, Chesheng Zhan, Zhonghui Lin',
+    venue: 'Communications Earth & Environment 7 (2026)',
+    doi: '10.1038/s43247-026-03799-z',
+    absKey: 'pub1_abs',
+    links: [
+      { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1038/s43247-026-03799-z' },
+      { labelEn: 'Code', labelZh: '开源代码', href: 'https://github.com/RaySpaniare/HydroMoE' },
+      { labelEn: 'Behind the paper', labelZh: '论文背后', href: 'https://communities.springernature.com/posts/the-third-stage-of-hydrological-modeling-when-to-trust-physics-and-when-to-trust-ai' }
+    ],
+    bibtex: `@article{yuan2026hydromoe,\n  title   = {A dynamic-gated Mixture-of-Experts framework improves and interprets daily streamflow simulation},\n  author  = {Yuan, Wenrui and Hu, Shi and Zhan, Chesheng and Lin, Zhonghui},\n  journal = {Communications Earth \\& Environment},\n  volume  = {7},\n  year    = {2026},\n  doi     = {10.1038/s43247-026-03799-z}\n}`
+  },
+  {
+    badgeKey: null,
+    title: 'Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics',
+    authors: 'Wenrui Yuan, Shi Hu, Chaoyang Du, Chesheng Zhan',
+    venue: 'Journal of Hydrology 680 (2026)',
+    doi: '10.1016/j.jhydrol.2026.136417',
+    absKey: 'pub2_abs',
+    links: [
+      { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1016/j.jhydrol.2026.136417' },
+      { labelEn: 'Code', labelZh: '开源代码', href: 'https://github.com/RaySpaniare/HPA-UDE' }
+    ],
+    bibtex: `@article{yuan2026hpaude,\n  title   = {Emergence of macroscopic hydraulic behaviors from data: a hybrid physics-AI universal differential equation framework for spatio-temporal soil moisture dynamics},\n  author  = {Yuan, Wenrui and Hu, Shi and Du, Chaoyang and Zhan, Chesheng},\n  journal = {Journal of Hydrology},\n  volume  = {680},\n  year    = {2026},\n  doi     = {10.1016/j.jhydrol.2026.136417}\n}`
+  },
+  {
+    badgeKey: null,
+    title: 'Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction',
+    authors: 'Wenrui Yuan, Shi Hu, Chesheng Zhan, Guoqiang Wang, Youyu Luo',
+    venue: 'Geo-Spatial Information Science (2025)',
+    doi: '10.1080/10095020.2025.2598526',
+    absKey: 'pub3_abs',
+    links: [
+      { labelEn: 'Read Paper', labelZh: '阅读论文', href: 'https://doi.org/10.1080/10095020.2025.2598526' }
+    ],
+    bibtex: `@article{yuan2025lst,\n  title   = {Machine learning land surface temperature downscaling method based on Landsat 9 and Sentinel-2 satellite feature interaction},\n  author  = {Yuan, Wenrui and Hu, Shi and Zhan, Chesheng and Wang, Guoqiang and Luo, Youyu},\n  journal = {Geo-Spatial Information Science},\n  year    = {2025},\n  doi     = {10.1080/10095020.2025.2598526}\n}`
+  }
+];
+const pubModal = document.getElementById('pubModal');
+if (pubModal) {
+  const mBadge = document.getElementById('pubModalBadge');
+  const mTitle = document.getElementById('pubModalTitle');
+  const mAuthors = document.getElementById('pubModalAuthors');
+  const mVenue = document.getElementById('pubModalVenue');
+  const mAbs = document.getElementById('pubModalAbs');
+  const mActions = document.getElementById('pubModalActions');
+  const mBib = document.getElementById('pubModalBib');
+  const mClose = document.getElementById('pubModalClose');
+  let pubLastFocus = null;
+  const openPubModal = (idx) => {
+    const p = PUB_DATA[idx];
+    if (!p) return;
+    const zh = document.documentElement.lang === 'zh-CN';
+    if (p.badgeKey) {
+      mBadge.innerHTML = zh ? ZH[p.badgeKey] : EN[p.badgeKey];
+      mBadge.hidden = false;
+    } else {
+      mBadge.hidden = true;
+    }
+    mTitle.textContent = p.title;
+    mAuthors.textContent = p.authors;
+    mVenue.textContent = p.venue + ' · doi:' + p.doi;
+    mAbs.textContent = (zh ? ZH[p.absKey] : EN[p.absKey]).replace(/<[^>]+>/g, '');
+    mBib.textContent = p.bibtex;
+    mBib.hidden = false;
+    mActions.innerHTML = '';
+    const mkBtn = (label, onClick, primary) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = primary ? 'btn btn-primary' : 'copy-btn';
+      b.textContent = label;
+      b.addEventListener('click', onClick);
+      mActions.appendChild(b);
+    };
+    mkBtn(zh ? '复制 BibTeX' : 'Copy BibTeX', async () => {
+      try { await navigator.clipboard.writeText(p.bibtex); } catch (e) {}
+      showToast(zh ? 'BibTeX 已复制' : 'BibTeX copied');
+    }, true);
+    mkBtn(zh ? '复制 DOI' : 'Copy DOI', async () => {
+      try { await navigator.clipboard.writeText(p.doi); } catch (e) {}
+      showToast(zh ? 'DOI 已复制' : 'DOI copied');
+    }, false);
+    p.links.forEach((lk) => {
+      const a = document.createElement('a');
+      a.className = 'chip chip-link';
+      a.href = lk.href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = zh ? lk.labelZh : lk.labelEn;
+      a.insertAdjacentHTML('beforeend', ICON_EXT);
+      mActions.appendChild(a);
+    });
+    pubLastFocus = document.activeElement;
+    pubModal.hidden = false;
+    mClose.focus();
+  };
+  const closePubModal = () => {
+    if (pubModal.hidden) return;
+    pubModal.hidden = true;
+    if (pubLastFocus) pubLastFocus.focus();
+  };
+  document.querySelectorAll('[data-open-pub]').forEach((btn) => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openPubModal(+btn.dataset.openPub); });
+  });
+  document.querySelectorAll('.pub[data-pub-idx]').forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      openPubModal(+card.dataset.pubIdx);
+    });
+  });
+  mClose.addEventListener('click', closePubModal);
+  pubModal.addEventListener('click', (e) => { if (e.target === pubModal) closePubModal(); });
+  document.addEventListener('keydown', (e) => { if (!pubModal.hidden && e.key === 'Escape') closePubModal(); });
+}
+
+// ---------- click-to-load live wind globe ----------
+const windStage = document.getElementById('windStage');
+const windCover = document.getElementById('windCover');
+const windLaunch = document.getElementById('windLaunch');
+const windUnload = document.getElementById('windUnload');
+if (windStage && windCover && windLaunch && windUnload) {
+  const WIND_URL = 'https://earth.nullschool.net/#current/wind/surface/level/orthographic=114.87,31.78,449';
+  windLaunch.addEventListener('click', () => {
+    if (windStage.querySelector('iframe')) return;
+    const ifr = document.createElement('iframe');
+    ifr.title = 'Live Earth wind — earth.nullschool.net';
+    ifr.src = WIND_URL;
+    ifr.style.cssText = 'width:100%;height:min(72vh,640px);border:0;display:block;background:#060812';
+    windCover.hidden = true;
+    windStage.classList.add('active');
+    windStage.appendChild(ifr);
+    windUnload.hidden = false;
+  });
+  windUnload.addEventListener('click', () => {
+    const ifr = windStage.querySelector('iframe');
+    if (ifr) ifr.remove();
+    windUnload.hidden = true;
+    windStage.classList.remove('active');
+    windCover.hidden = false;
+  });
+}
 
 // ---------- stat count-up ----------
 const counters = document.querySelectorAll('.stat strong[data-count]');
@@ -1257,10 +1693,11 @@ if (reducedMotion) {
   counters.forEach((el) => cio.observe(el));
 }
 
-// ---------- copy buttons ----------
-document.querySelectorAll('.copy-btn').forEach((btn) => {
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (e) { /* clipboard unavailable */ }
+// ---------- copy buttons (inline + dock) ----------
+document.querySelectorAll('.copy-btn, .copy-btn-dock').forEach((btn) => {
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try { await navigator.clipboard.writeText(btn.dataset.copy); } catch (err) { /* clipboard unavailable */ }
     btn.classList.add('copied');
     const zh = document.documentElement.lang === 'zh-CN';
     showToast(zh ? '已复制到剪贴板' : 'Copied to clipboard');
@@ -1268,7 +1705,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
   });
 });
 
-// ---------- figures: arrows + lightbox ----------
+// ---------- figures: arrows + gallery lightbox (prev/next + keyboard) ----------
 const figScroller = document.getElementById('figScroller');
 if (figScroller) {
   const step = () => Math.min(figScroller.clientWidth * 0.9, 560);
@@ -1276,11 +1713,27 @@ if (figScroller) {
   document.getElementById('figNext').addEventListener('click', () => figScroller.scrollBy({ left: step(), behavior: scrollBehavior }));
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-cap');
+  const lbCounter = document.getElementById('lbCounter');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
   const lbClose = document.getElementById('lightbox-close');
-  let lastFocus = null;
-  const openLb = (im) => {
+  let lastFocus = null, lbList = [], lbIdx = 0;
+  const showLbAt = (idx) => {
+    if (!lbList.length) return;
+    lbIdx = (idx + lbList.length) % lbList.length;
+    const im = lbList[lbIdx];
     lbImg.src = im.src;
-    document.getElementById('lightbox-cap').textContent = im.closest('.fig-card').querySelector('figcaption').textContent.trim();
+    lbImg.alt = im.alt;
+    lbCap.textContent = im.closest('.fig-card').querySelector('figcaption').textContent.trim();
+    if (lbCounter) lbCounter.textContent = (lbIdx + 1) + ' / ' + lbList.length;
+    if (lbPrev) lbPrev.hidden = lbList.length <= 1;
+    if (lbNext) lbNext.hidden = lbList.length <= 1;
+  };
+  const openLb = (im) => {
+    lbList = [...figScroller.querySelectorAll('.fig-card:not(.filtered-out) img')];
+    const startIdx = Math.max(0, lbList.indexOf(im));
+    showLbAt(startIdx);
     lastFocus = document.activeElement;
     lb.hidden = false;
     lbClose.focus();
@@ -1297,11 +1750,15 @@ if (figScroller) {
     im.addEventListener('click', () => openLb(im));
     im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(im); } });
   });
+  if (lbPrev) lbPrev.addEventListener('click', (e) => { e.stopPropagation(); showLbAt(lbIdx - 1); });
+  if (lbNext) lbNext.addEventListener('click', (e) => { e.stopPropagation(); showLbAt(lbIdx + 1); });
+  lbImg.addEventListener('click', (e) => e.stopPropagation());
   lb.addEventListener('click', closeLb);
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
     if (e.key === 'Escape') closeLb();
-    if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showLbAt(lbIdx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); showLbAt(lbIdx + 1); }
   });
 }
 
@@ -1435,7 +1892,7 @@ if (avatarFlip) {
     W=r.width; H=r.height;
     canvas.width=W*dpr; canvas.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var maxN = W<640 ? 420 : 700;
+    var maxN = W<640 ? 220 : 380;
     particles=[]; for(var i=0;i<maxN;i++) particles.push(spawn({},true));
     locateEye();
     ctx.clearRect(0,0,W,H);
@@ -1515,7 +1972,7 @@ if (avatarFlip) {
     ctx.globalCompositeOperation='lighter';
     ctx.lineWidth=1;
 
-    var baseN=W<640?230:380;
+    var baseN=W<640?140:240;
     var buckets={};
     var fA=FIELDS[scene], fB=FIELDS[next];
     for(var i=0;i<particles.length;i++){
@@ -1601,8 +2058,10 @@ if (avatarFlip) {
     var k=dt/16.667; if(k<0.25)k=0.25; if(k>3)k=3;
     step(k);
   }
-  function start(){ if(running||reduced) return; running=true; raf=requestAnimationFrame(loop); }
-  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); }
+  var externalPaused=false, inHero=true;
+  function start(){ if(running||reduced||externalPaused||!inHero) return; running=true; raf=requestAnimationFrame(loop); }
+  function stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=null; } }
+  window.__flowSetPaused=function(p){ externalPaused=!!p; if(externalPaused) stop(); else start(); };
 
   /* scene dots removed: single storm scene */
   resize();
@@ -1612,7 +2071,7 @@ if (avatarFlip) {
   var rz; window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){resize(); if(reduced){frozen=31;for(var i=0;i<300;i++)step();frozen=null;}},180);});
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting?start():stop(); }); },{threshold:0.02}).observe(hero);
+    new IntersectionObserver(function(es){ es.forEach(function(e){ inHero=e.isIntersecting; inHero?start():stop(); }); },{threshold:0.02}).observe(hero);
   }
   hero.addEventListener('pointermove',function(e){ var r=hero.getBoundingClientRect(); mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top; });
   hero.addEventListener('pointerleave',function(){ mouse.x=-9999; mouse.y=-9999; });
@@ -1639,7 +2098,7 @@ if (avatarFlip) {
   var S=400, C=S/2;
   canvas.width=S; canvas.height=S;
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var N=240, parts=[];
+  var N=150, parts=[];
   function spawn(p){
     p.r=78+Math.pow(Math.random(),1.4)*112;      /* 78..190, denser near avatar rim */
     p.a=Math.random()*Math.PI*2;
@@ -1728,6 +2187,8 @@ const stage=document.getElementById('orbitStage'),cv=document.getElementById('or
 const skipBtn=document.getElementById('orbitSkip'),replayBtn=document.getElementById('orbitReplay');
 if(!stage||!cv) return;
 const x=cv.getContext('2d');const W=720,H=960,CX=360,CY=540;cv.width=720;cv.height=960;
+const dotGrid=document.createElement('canvas');dotGrid.width=W;dotGrid.height=H;
+(function(){const gxCtx=dotGrid.getContext('2d');gxCtx.fillStyle='rgba(255,255,255,.28)';for(let gx=8;gx<W;gx+=16)for(let gy=8;gy<H;gy+=16)gxCtx.fillRect(gx,gy,1.3,1.3);})();
 let t0=performance.now(), rafId=null, active=false;
 const lerp=(a,b,k)=>a+(b-a)*k, clamp=v=>Math.min(1,Math.max(0,v)), ease=k=>1-Math.pow(1-k,3);
 const rings=[46,92,138,184,230,276,322];
@@ -1768,9 +2229,8 @@ function scene1(t){
 }
 function scene2(t){
   let tt=Math.max(0,t-7);
-  /* transparent bg */
-  x.fillStyle='rgba(255,255,255,.28)';
-  for(let gx=8;gx<W;gx+=16)for(let gy=8;gy<H;gy+=16)x.fillRect(gx,gy,1.3,1.3);
+  /* cached dot grid (1 drawImage instead of 2700 fillRects/frame) */
+  x.drawImage(dotGrid,0,0);
   let dissolve=t>14.5?Math.max(0,1-(t-14.5)/1.5):1;
   x.save();x.globalAlpha=dissolve;
   // 点线同心环 (锁定镜头, 不推近)
@@ -1822,12 +2282,14 @@ function finishOrbit(){
   if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
   stage.classList.add('done');
   if(replayBtn) replayBtn.hidden=false;
+  if(window.__flowSetPaused) window.__flowSetPaused(false);
 }
 function startOrbit(){
   if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
   active=true;
   stage.classList.remove('done');
   if(replayBtn) replayBtn.hidden=true;
+  if(window.__flowSetPaused) window.__flowSetPaused(true);
   t0=performance.now();
   rafId=requestAnimationFrame(draw);
 }
@@ -1856,7 +2318,8 @@ if(skipBtn) skipBtn.addEventListener('click', finishOrbit);
 if(replayBtn) replayBtn.addEventListener('click', startOrbit);
 document.addEventListener('keydown', function(e){
   const lb=document.getElementById('lightbox');
-  if(e.key==='Escape' && active && (!lb || lb.hidden)) finishOrbit();
+  const pm=document.getElementById('pubModal');
+  if(e.key==='Escape' && active && (!lb || lb.hidden) && (!pm || pm.hidden)) finishOrbit();
 });
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   finishOrbit();
